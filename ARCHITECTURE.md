@@ -62,10 +62,12 @@ export interface PersistedAppState {
   schemaVersion: number      // Must equal SCHEMA_VERSION in storage.ts; bump on an incompatible shape change
   selectedCategoryId: string // "all" or a Category.id
   query: string              // Raw text in the search box
+  basePrompt: string         // The user's own description, typed into the prompt dock
+  selectedTermIds: string[]  // Term.id values, in the order the user picked them
 }
 ```
 
-`GeneratorMode`, `SelectedTerm` and `PromptConfig` are declared but not yet consumed by any component. They are the contract for the prompt builder described in `IDEA.md`.
+`GeneratorMode`, `SelectedTerm` and `PromptConfig` remain declared but unconsumed: the built prompt builder persists bare `Term.id` values, because it has no per-term weighting, negative prompt or generator mode yet. Those three types are the contract for that *(planned)* work.
 
 ---
 
@@ -100,7 +102,9 @@ No collision suffix is present in the current dataset: all 282 ids are unique on
 
 ### `localStorage` Single-Key Storage
 
-- **`image_prompt_selector_v1_state`:** Stores `{ schemaVersion: 1, selectedCategoryId, query }`. Written by `savePersistedState()` on every state change.
+- **`image_prompt_selector_v1_state`:** Stores `{ schemaVersion: 1, selectedCategoryId, query, basePrompt, selectedTermIds }`. Written by `savePersistedState()` on every state change.
+- `basePrompt` and `selectedTermIds` were added **without** bumping `v1`, because `loadPersistedState()` validates each field on its own and substitutes a default for anything missing or of the wrong type. State written by the previous build therefore loads cleanly with an empty prompt and no selections — an additive change, not an incompatible one.
+- Only term **ids** are stored, never descriptor text. On load, ids that no longer exist in `SEED_TAXONOMY` are discarded, so regenerating the taxonomy can shrink a saved selection but can never produce a broken chip.
 - No `_progress` or `_notes` mirror keys: the framework requires those only for apps whose main data comes from a user-imported file. This app's data is compiled in.
 - Every key is written through `safeSetItem()`, which returns `false` instead of throwing on `SecurityError` (storage blocked) or `QuotaExceededError`. `App.tsx` turns that `false` into the amber banner (Debugging Index `1.3`).
 - `loadJson()` returns the fallback when the stored value is missing or corrupt, so a bad value can never block startup.
@@ -124,34 +128,59 @@ useEffect([selectedCategoryId, query]) ──▶ savePersistedState() ──▶ 
 
 ### Clipboard Access (`src/utils/clipboard.ts`)
 
-`copyTextToClipboard(text)` is the shared copy helper required by the framework for apps that run from `file://`. It attempts `navigator.clipboard.writeText` and, when that rejects because the page is not a secure context, falls back to a hidden off-screen `<textarea>` plus `document.execCommand('copy')`, returning a boolean either way. **No component calls it yet** — it is in place for the prompt builder *(planned)*.
+`copyTextToClipboard(text)` is the shared copy helper required by the framework for apps that run from `file://`. It attempts `navigator.clipboard.writeText` and, when that rejects because the page is not a secure context, falls back to a hidden off-screen `<textarea>` plus `document.execCommand('copy')`, returning a boolean either way. It is called by the **`Copy Prompt`** button in `PromptBuilder.tsx`, whose label reflects the returned boolean (**`Copied!`** or **`Copy failed`**) for two seconds.
+
+Both paths require a genuine user gesture. A click synthesized in script without user activation returns `false`, which is correct browser behavior rather than a bug — worth knowing when automating a test of this button.
+
+---
+
+### Prompt Assembly (`src/utils/prompt.ts`)
+
+```text
+basePrompt: "A lone saxophone player on a fire escape"
+selectedTermIds: ["style-genre--film-noir",
+                  "lighting--golden-hour-sunset",
+                  "material-texture--grainy-film-texture"]
+        │
+        ▼ resolve ids to Term objects, in pick order (App.tsx useMemo)
+descriptors: ["Film Noir", "Golden Hour Sunset", "grainy film texture"]
+        │
+        ▼ assemblePrompt(basePrompt, descriptors): trim each, drop empties, join with ", "
+"A lone saxophone player on a fire escape, Film Noir, Golden Hour Sunset, grainy film texture"
+```
+
+`assemblePrompt` is pure and browser-independent. Selection order, not taxonomy order, determines the order of descriptors in the output, so the user controls emphasis by the order in which they click.
 
 ---
 
 ## 3. UI Component Hierarchy
 
 ```text
-App (src/App.tsx)
+App (src/App.tsx)                       ← owns all state
 ├── Header (<header>)
 │   ├── Logo tile (lucide-react Sparkles icon)
 │   ├── Title "Image Prompt Selector"
 │   ├── Seed dataset line ("Seed Dataset: 282 descriptors across 14 categories")
 │   └── Search input (lucide-react Search icon, type="search")
 ├── Storage-blocked banner (conditional, lucide-react AlertTriangle icon)
-└── Main (<main>)
-    ├── Category pill row
-    │   ├── "All (282)" pill (lucide-react Tag icon)
-    │   └── Category pill[] — one per SEED_TAXONOMY.categories entry, label "<Name> (<count>)"
-    └── Results section
-        ├── Count line ("Showing <n> of 282 terms")
-        └── Term card grid (1 / 2 / 3 columns at base / sm: / lg:)
-            └── Term card[]
-                ├── Descriptor heading (<h2>)
-                ├── Category badge (<span>)
-                └── Definition paragraph (also the title="" hover tooltip)
+├── Main (<main>, pb-64 so the fixed dock never covers the last row)
+│   ├── CategoryFilter (src/components/CategoryFilter.tsx)
+│   │   ├── "All (282)" pill (Tag icon)
+│   │   └── Category pill[] — label "<Name> (<count>)"
+│   └── Results section
+│       ├── Count line ("Showing <n> of 282 terms")
+│       └── Term card grid (1 / 2 / 3 columns at base / sm: / lg:)
+│           └── TermCard[] (src/components/TermCard.tsx)
+│               ├── Descriptor heading (<h2>)
+│               ├── Category badge (Plus icon, or Check icon when selected)
+│               └── Definition paragraph (also the title="" hover tooltip)
+└── PromptBuilder (src/components/PromptBuilder.tsx) — fixed bottom dock
+    ├── Base prompt <textarea>
+    ├── "Copy Prompt" button (ClipboardCopy icon)
+    ├── "Clear All" button (Trash2 icon, confirms first)
+    ├── Selected chip[] (X icon, click to remove)
+    └── Live assembled-prompt preview (monospace, select-all)
 ```
-
-There is no `src/components/` directory yet: every element above is rendered inline by `App.tsx`. Splitting it is the first structural change the prompt builder will require.
 
 ### Palette (measured from the rendered app)
 
@@ -207,14 +236,14 @@ Input resolution order: `--input <path>`, then the vault copy of `Taxonomy Detai
 4. Works over `http://localhost`, directly from disk (`file://`), or from any static web server, with zero external script requests.
 
 ```text
-┌──────────────── image-prompt-selector-standalone.html (325.8 KB) ───────────────┐
+┌──────────────── image-prompt-selector-standalone.html (333.9 KB) ───────────────┐
 │ <head>                                                                          │
 │   <script>window.__APP_VARIANT__ = "desktop";</script>                          │
 │   <link rel="icon" href="data:image/svg+xml;base64,…">                          │
-│   <style> …17.97 kB Tailwind CSS… </style>                                      │
+│   <style> …20.49 kB Tailwind CSS… </style>                                      │
 │ <body>                                                                          │
 │   <div id="root"></div>                                                         │
-│   <script type="module"> …302.48 kB React + app + 282-term taxonomy… </script>  │
+│   <script type="module"> …308.29 kB React + app + 282-term taxonomy… </script>  │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 

@@ -10,6 +10,8 @@ export const DEFAULT_APP_STATE: PersistedAppState = {
   schemaVersion: SCHEMA_VERSION,
   selectedCategoryId: 'all',
   query: '',
+  basePrompt: '',
+  selectedTermIds: [],
 }
 
 export function safeGetItem(key: string): string | null {
@@ -41,7 +43,11 @@ export function loadJson<T>(key: string, fallback: T): T {
   }
 }
 
-/** Synchronous hydration for useState(() => ...): no spinner, no first-render flicker. */
+/**
+ * Synchronous hydration for useState(() => ...): no spinner, no first-render flicker.
+ * Every field is validated on its own, so a value written by an older build that
+ * lacked basePrompt / selectedTermIds still loads cleanly.
+ */
 export function loadPersistedState(): PersistedAppState {
   const stored = loadJson<Partial<PersistedAppState>>(STATE_KEY, {})
   return {
@@ -51,6 +57,11 @@ export function loadPersistedState(): PersistedAppState {
         ? stored.selectedCategoryId
         : DEFAULT_APP_STATE.selectedCategoryId,
     query: typeof stored.query === 'string' ? stored.query : DEFAULT_APP_STATE.query,
+    basePrompt:
+      typeof stored.basePrompt === 'string' ? stored.basePrompt : DEFAULT_APP_STATE.basePrompt,
+    selectedTermIds: Array.isArray(stored.selectedTermIds)
+      ? stored.selectedTermIds.filter((id): id is string => typeof id === 'string')
+      : DEFAULT_APP_STATE.selectedTermIds,
   }
 }
 

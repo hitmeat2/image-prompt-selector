@@ -14,29 +14,35 @@
 2. [Opening the App](#2-opening-the-app)
 3. [Browsing by Category](#3-browsing-by-category)
 4. [Searching Descriptors](#4-searching-descriptors)
-5. [Reading a Term Card](#5-reading-a-term-card)
-6. [Persistence: What the App Remembers](#6-persistence-what-the-app-remembers)
-7. [Button & Control Reference Matrix](#7-button--control-reference-matrix)
-8. [Not Yet Built](#8-not-yet-built)
+5. [Reading and Selecting a Term Card](#5-reading-and-selecting-a-term-card)
+6. [Building and Copying a Prompt](#6-building-and-copying-a-prompt)
+7. [Persistence: What the App Remembers](#7-persistence-what-the-app-remembers)
+8. [Button & Control Reference Matrix](#8-button--control-reference-matrix)
+9. [Not Yet Built](#9-not-yet-built)
 
 ---
 
 ## 1. Overview & Workflow
 
-**Image Prompt Selector** is a reference browser for a curated visual-style vocabulary. It holds **282 descriptors across 14 categories**, each with a one-sentence definition, so you can find precise wording — `Golden Hour Sunset` rather than "nice light" — and paste it into your own image prompt. It runs entirely in your browser; nothing is uploaded and no account is needed.
+**Image Prompt Selector** turns a curated visual-style vocabulary into a finished image prompt. It holds **282 descriptors across 14 categories**, each with a one-sentence definition, so you can pick precise wording — `Golden Hour Sunset` rather than "nice light" — add it to your own description, and copy the result in one click. It runs entirely in your browser; nothing is uploaded and no account is needed.
 
 ```text
 1. Open the app (double-click the standalone file, or npm run dev)
       │
       ▼
-2. Narrow the vocabulary (click a category pill, or type in the search box)
+2. Describe your image in the prompt dock at the bottom
       │
       ▼
-3. Read the descriptor and its definition on the card
+3. Narrow the vocabulary (click a category pill, or type in the search box)
       │
       ▼
-4. Copy the descriptor into your image prompt • your filter and search auto-save
+4. Click descriptor cards to add them as chips
+      │
+      ▼
+5. Click `Copy Prompt` and paste into your image generator • everything auto-saves
 ```
+
+Steps 2 and 3 are interchangeable — pick descriptors first and write your description afterwards if you prefer.
 
 ---
 
@@ -47,9 +53,9 @@ You can run it two ways; both behave identically.
 - **Standalone file (no server):** double-click `image-prompt-selector-standalone.html`. Everything is inside that one file, including the full 282-term taxonomy, so it works offline and on a machine with no Node.js.
 - **Development server:** run `npm run dev` and open **[http://localhost:3000](http://localhost:3000)**.
 
-These two are separate storage areas. A filter you set in the browser tab at `localhost:3000` will not appear in the double-clicked file, and the reverse is also true.
+These two are separate storage areas. A prompt you build in the browser tab at `localhost:3000` will not appear in the double-clicked file, and the reverse is also true.
 
-On open you see the header — the **Image Prompt Selector** title, the line **`Seed Dataset: 282 descriptors across 14 categories`**, and the search box — above the category pills and the full grid of 282 cards.
+On open you see the header — the **Image Prompt Selector** title, the line **`Seed Dataset: 282 descriptors across 14 categories`**, and the search box — the category pills, the grid of 282 cards, and the **prompt dock** fixed across the bottom of the window.
 
 ---
 
@@ -79,6 +85,8 @@ The pill row under the header filters the grid. The selected pill is solid indig
 
 Clicking a pill replaces the current category filter; it does not add to it. There is no multi-category selection, and no way to clear a category except clicking **`All (282)`**.
 
+**Filtering never affects your selections.** Descriptors you have already picked stay in the prompt dock even when the card is filtered out of view.
+
 ---
 
 ## 4. Searching Descriptors
@@ -102,29 +110,74 @@ The count line directly above the grid always tells you the result size: **`Show
 
 ---
 
-## 5. Reading a Term Card
+## 5. Reading and Selecting a Term Card
 
 Each card has three parts:
 
-- **Descriptor** (bold white heading) — the exact text to put in your prompt. Copy it as written, including punctuation: `Dutch Angle (Canted)`, `Anime / Manga`, `worn / distressed cloth`.
-- **Category badge** (small grey pill, top-right) — which category the descriptor belongs to. Useful when you are searching across all categories.
+- **Descriptor** (bold white heading) — the exact text that goes into your prompt, punctuation included: `Dutch Angle (Canted)`, `Anime / Manga`, `worn / distressed cloth`.
+- **Category badge** (top-right) — the category name, preceded by a **plus** icon when the card is not selected and a **check** icon when it is.
 - **Definition** (grey body text) — one sentence describing what the descriptor does to an image. The same text also appears as a native browser tooltip when you hover the card.
 
-To use a descriptor, select the text and copy it with `Ctrl + C`. There is no copy button yet (see section 8).
+**Click anywhere on a card to add that descriptor to your prompt.** The whole card is the button. A selected card turns indigo-tinted with an indigo border and ring, and its badge switches to a check mark.
+
+**Click the card again to remove it.** Selecting is a toggle, so the same click takes it back out.
 
 ---
 
-## 6. Persistence: What the App Remembers
+## 6. Building and Copying a Prompt
 
-- **Automatic Browser Persistence:** your selected category and your search text are saved to `localStorage` under the key `image_prompt_selector_v1_state` every time either changes. Reload the page, close the tab, or quit the browser entirely — both come back exactly as you left them.
-- **What is *not* saved:** nothing else, because nothing else is editable yet. The taxonomy itself is compiled into the app and cannot be changed from the UI.
-- **If saving fails:** an amber banner appears under the header reading **"Changes aren't being saved in this browser. Private windows and blocked site storage clear your filter and search when the tab closes."** The app keeps working normally; it just will not remember anything after the tab closes.
-- **Private / Incognito windows** clear storage when the last private window closes, so expect the app to forget your filter.
+The **prompt dock** is fixed across the bottom of the window and is always visible.
+
+### Write your own description
+
+Type into the textarea on the left — placeholder **`Describe your image, then click descriptors above to add them...`**. This is your subject and scene, in your own words, and it always comes first in the finished prompt. You can drag its bottom-right corner to make it taller.
+
+You can leave it empty if you only want descriptors.
+
+### Watch the chips
+
+Below the textarea is the selected-descriptor row. It starts at **`No descriptors selected`** and becomes **`3 selected`** followed by one chip per pick.
+
+- Chips appear **in the order you clicked them**, which is the order they appear in the prompt. Pick the descriptors that matter most first.
+- **Click a chip to remove it.** Each carries an `✕` and the tooltip `Remove <descriptor>`.
+
+### Read the live preview
+
+The monospace strip at the bottom of the dock shows the finished prompt, rebuilt on every keystroke and every click. Empty, it reads **`Your prompt will appear here.`**
+
+Your description and the descriptors are joined with commas:
+
+```text
+A lone saxophone player on a fire escape, Film Noir, Golden Hour Sunset, grainy film texture
+```
+
+The preview text is selectable, so you can also select and copy it by hand.
+
+### Copy it
+
+- **`Copy Prompt`** (indigo, clipboard icon) copies the assembled prompt. The label confirms with **`Copied!`** for two seconds, or warns **`Copy failed`** if the browser refused. The button is greyed out while the prompt is empty.
+- Copying works from the double-clicked file as well as over `http://localhost`.
+- If you ever see **`Copy failed`**, select the preview text and press `Ctrl + C` instead.
+
+### Start over
+
+- **`Clear All`** (outlined, bin icon) empties **both** the textarea and every chip. Because that discards your typed work, it asks first: **"Clear your prompt text and all selected descriptors?"** Click Cancel and nothing changes. The button is greyed out when there is nothing to clear.
+- `Clear All` does **not** reset your category pill or your search text.
+
+---
+
+## 7. Persistence: What the App Remembers
+
+- **Automatic Browser Persistence:** your selected category, search text, prompt description and chosen descriptors are saved to `localStorage` under the key `image_prompt_selector_v1_state` every time any of them changes. Reload the page, close the tab, or quit the browser entirely — a half-written prompt is still there when you come back.
+- **What is *not* saved:** the taxonomy itself is compiled into the app and cannot be changed from the UI, and there is no history of previously copied prompts.
+- **If saving fails:** an amber banner appears under the header reading **"Changes aren't being saved in this browser. Private windows and blocked site storage clear your prompt, picks, filter and search when the tab closes."** The app keeps working normally; it just will not remember anything after the tab closes.
+- **Private / Incognito windows** clear storage when the last private window closes, so expect the app to forget your prompt.
 - **Moving the standalone file** to a different folder, or opening it in a different browser, starts you with an empty saved state. The data is tied to where the file lives and which browser opened it.
+- **After a taxonomy rebuild:** if a descriptor you had selected no longer exists, it is quietly dropped from your selection the next time the app loads. Nothing else is affected.
 
 ---
 
-## 7. Button & Control Reference Matrix
+## 8. Button & Control Reference Matrix
 
 | Surface | Button / Control | Icon | Action / Function |
 |---|---|---|---|
@@ -135,19 +188,25 @@ To use a descriptor, select the text and copy it with `Ctrl + C`. There is no co
 | Pill row | **`All (282)`** | 🏷️ `Tag` | Clears the category filter and shows every term |
 | Pill row | **`<Category> (<count>)`** ×14 | — | Restricts the grid to that single category |
 | Results | Count line | — | Reports `Showing <n> of 282 terms` |
-| Results | Term card | — | Displays descriptor, category badge and definition; hovering shows the definition as a tooltip |
+| Results | Term card | ➕ `Plus` / ✅ `Check` | Click anywhere on the card to add or remove that descriptor; hover shows the definition |
+| Prompt dock | Description textarea | — | Your own wording; always leads the assembled prompt |
+| Prompt dock | Selected counter | — | Reads `No descriptors selected` or `<n> selected` |
+| Prompt dock | Descriptor chip | ✖️ `X` | Click to remove that descriptor from the prompt |
+| Prompt dock | **`Copy Prompt`** | 📋 `ClipboardCopy` | Copies the assembled prompt; shows `Copied!` or `Copy failed` for two seconds. Disabled when empty |
+| Prompt dock | **`Clear All`** | 🗑️ `Trash2` | Clears the description and every chip (with confirmation). Disabled when empty |
+| Prompt dock | Live preview | — | Selectable monospace text of the finished prompt |
 
-Every control on this list is visible on one screen. There are no modals, no destructive actions, no confirmation dialogs and no keyboard shortcuts in the app today.
+There are no modals and no keyboard shortcuts in the app today. The only confirmation dialog is the one on **`Clear All`**.
 
 ---
 
-## 8. Not Yet Built
+## 9. Not Yet Built
 
 These are described in `IDEA.md` and the project roadmap, and are **not** in the app today. They are listed here so nobody hunts for a missing button:
 
 - *(planned)* Adding, editing or deleting descriptors and categories.
-- *(planned)* Selecting descriptors into a prompt, with chips and drag-to-reorder.
-- *(planned)* A base-prompt textarea with inline `@` / `/` autocomplete from the taxonomy.
-- *(planned)* **Copy to Clipboard** for the assembled prompt. The underlying helper (`src/utils/clipboard.ts`) is already written and `file://`-safe, but no button calls it.
+- *(planned)* Drag-to-reorder for the selected chips. Order is currently the order you clicked, and the only way to change it is to remove a chip and re-add it.
+- *(planned)* Per-descriptor weighting, a negative-prompt field, and generator-specific presets for Midjourney, Stable Diffusion and Flux.
+- *(planned)* Inline `@` / `/` autocomplete inside the description textarea.
 - *(planned)* AI prompt enhancement against an OpenAI-compatible endpoint, with a side-by-side comparison of your prompt and the model's.
-- *(planned)* Import / export of the taxonomy, generator-specific presets (Midjourney, Stable Diffusion, Flux) and a light-mode toggle.
+- *(planned)* Import / export of the taxonomy, and a light-mode toggle.

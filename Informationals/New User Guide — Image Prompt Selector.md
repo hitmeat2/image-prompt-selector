@@ -9,15 +9,19 @@
 
 ## Welcome to Image Prompt Selector! 👋
 
-**Image Prompt Selector** is a small, friendly reference tool. It holds **282 carefully chosen descriptive words and phrases**, sorted into **14 categories**, each with a plain-English definition — so when you want an image to look a certain way, you can find the words that actually get you there.
+**Image Prompt Selector** helps you write better instructions for an image generator. It holds **282 carefully chosen descriptive words and phrases**, sorted into **14 categories**, each with a plain-English definition. You describe your picture in your own words, click the descriptors you want, and the app builds the finished prompt for you to copy.
 
-Think of it as a vocabulary book for talking to an image generator. Instead of typing "make it look cool and moody", you can find `Film Noir`, `Golden Hour Sunset`, or `Rainy Neon Alleyway`.
+Instead of typing "make it look cool and moody", you get:
+
+```text
+A lone saxophone player on a fire escape, Film Noir, Golden Hour Sunset, grainy film texture
+```
 
 It is designed to be:
 
 - 🔒 **Completely private:** everything runs inside your browser. Nothing is uploaded, nothing is tracked, and you don't need an account.
 - 🧳 **Totally portable:** it's one file. Put it on a USB stick, email it to yourself, open it on a laptop with no internet. It still works.
-- 💾 **Forgetful in the right way only:** it remembers where you were browsing, and forgets nothing else.
+- 💾 **Patient:** close it halfway through writing a prompt and it will all still be there tomorrow.
 
 ---
 
@@ -25,7 +29,7 @@ It is designed to be:
 
 1. **The app:** either the file `image-prompt-selector-standalone.html`, or access to the development server at `http://localhost:3000`.
 2. **A Modern Web Browser:** Google Chrome, Microsoft Edge, or Mozilla Firefox.
-3. **Somewhere to paste your words:** whatever image generator you use — Midjourney, Stable Diffusion, Flux, DALL·E, and so on.
+3. **Somewhere to paste your prompt:** whatever image generator you use — Midjourney, Stable Diffusion, Flux, DALL·E, and so on.
 
 That's it. No installation, no sign-up, no internet connection required.
 
@@ -34,29 +38,31 @@ That's it. No installation, no sign-up, no internet connection required.
 ## The 3-Step Walkthrough
 
 ```text
-Step 1: Open It  ──▶  Step 2: Find Your Words  ──▶  Step 3: Use Them
- (double-click)        (click a category or search)     (copy and paste)
+Step 1: Describe It  ──▶  Step 2: Add Describing Words  ──▶  Step 3: Copy It
+  (type at the bottom)        (click the cards you like)        (one button)
 ```
 
 ---
 
-### Step 1: Open It
+### Step 1: Describe It
 
 1. **Double-click `image-prompt-selector-standalone.html`.** It opens like any web page.
-2. You'll see a dark screen with the title **Image Prompt Selector** and a line telling you what's inside: **`Seed Dataset: 282 descriptors across 14 categories`**.
-3. Below that, a row of rounded buttons (we call them pills), and below *those*, a grid of cards. Each card is one descriptor.
+2. Look at the **bar across the bottom** — that's where your prompt gets built. It has a text box on the left.
+3. **Type what you want a picture of**, in ordinary words. For example: *"A lone saxophone player on a fire escape"*.
 
-Nothing to set up. You're already using it.
+Don't worry about sounding artistic. That's what Step 2 is for.
+
+> 💡 You can skip this step and just pick words if you prefer — the app works either way.
 
 ---
 
-### Step 2: Find Your Words
+### Step 2: Add Describing Words
 
-There are two ways to narrow down 282 cards, and you can use both together.
+Now find the words that set the style. There are two ways, and you can use both.
 
 #### Click a category pill
 
-The pills show how many words each one holds, so you always know what you're getting:
+The pills under the title show how many words each one holds:
 
 | Pill | How many | Click it when you want to describe… |
 |---|---|---|
@@ -70,49 +76,46 @@ The pills show how many words each one holds, so you always know what you're get
 
 …plus `Action / Motion`, `Color Palette`, `Material / Texture`, `Mood / Atmosphere`, `Prop / Accessory`, `Reference / Inspiration`, `Rendering / Technical` and `Subject / Object`.
 
-The pill you picked turns **bright indigo** so you can see what's active. To go back to everything, click **`All (282)`**.
-
 #### Or type in the search box
 
-The search box is at the top-right, with a little magnifier. Type anything — it looks inside the *names*, the *definitions*, **and** the category names.
+The search box is at the top-right. Type anything — it looks inside the *names*, the *definitions*, **and** the category names.
 
 That last part is the nice surprise. Type `gold` and you'll get **8 cards**, including `Enchanted Faerie Grove` — not because "gold" is in its name, but because it's in its description. You'll find words you didn't know to look for.
 
-Just above the cards, a small line always tells you how many you're looking at: **`Showing 8 of 282 terms`**.
+#### Now click the cards you like
 
-> 💡 **Tip:** if you ever see zero results, you probably have a category pill selected *and* a search term that doesn't exist in it. Click **`All (282)`** to widen the search back out.
+**Click anywhere on a card to add it to your prompt.** The card turns indigo with a ✓ on its badge, and the word appears as a little chip in the bottom bar.
+
+- **Clicked one by mistake?** Click the card again, or click the ✕ on its chip.
+- **The order matters.** Words appear in your prompt in the order you clicked them, so click the most important ones first.
+- **Changing the filter won't lose your picks.** Switch categories freely; your chips stay put.
+
+Watch the bottom strip as you go — it writes your prompt live.
 
 ---
 
-### Step 3: Use Them
+### Step 3: Copy It
 
-Each card gives you three things:
+1. When the preview looks right, click the indigo **`Copy Prompt`** button.
+2. It briefly says **`Copied!`** — that's your confirmation.
+3. **Paste it into your image generator** with `Ctrl + V`.
 
-1. **The bold white word at the top** — this is what you copy. Type or paste it into your prompt exactly as written, punctuation included: `Anime / Manga`, `Dutch Angle (Canted)`.
-2. **The small grey badge** — tells you which category it came from.
-3. **The grey sentence underneath** — explains what it actually does to a picture, so you're never guessing.
+That's the whole job.
 
-To use one, **select the word with your mouse and press `Ctrl + C`**, then paste it into your image generator alongside your own description.
+> 🧹 **Starting a fresh idea?** Click **`Clear All`** to empty the text box and all your chips at once. It asks *"Clear your prompt text and all selected descriptors?"* first, so you can't wipe your work by accident — click Cancel if you change your mind.
 
-A finished prompt might look like:
-
-```text
-A lone saxophone player on a fire escape, Film Noir, Golden Hour Sunset,
-grainy film texture, Dutch Angle (Canted)
-```
-
-> ✍️ **There is no "copy" button yet** — selecting the text yourself is the way for now. A one-click copy, and a tool that builds the whole prompt for you, are planned for a later version.
+> ⚠️ **If the button says `Copy failed`**, your browser blocked the copy. No problem: select the text in the preview strip with your mouse and press `Ctrl + C` instead.
 
 ---
 
 ## What If My Browser Closes?
 
-**Don't panic — there's nothing to lose.** 😊
+**Don't panic — nothing is lost.** 😊
 
-The app doesn't hold any work of yours; the 282 words are built into it permanently and can't be deleted by accident. The only thing it remembers is **where you were browsing** — your selected category and whatever you'd typed in the search box.
+The app saves your work constantly: your typed description, every descriptor you picked, your category and your search text.
 
 1. Open the app again the same way you did before.
-2. Your category pill is still selected and your search text is still in the box, exactly as you left them.
+2. Your half-finished prompt is exactly where you left it, chips and all.
 
 **If it *doesn't* remember**, look for an amber warning strip under the title reading **"Changes aren't being saved in this browser."** That means one of these:
 
@@ -120,4 +123,4 @@ The app doesn't hold any work of yours; the 282 words are built into it permanen
 - Your browser is **blocking site data**. Allow it for this page in your browser settings.
 - You **moved or renamed the file**, or opened it in a **different browser**. The memory is tied to the file's location and the browser you used, so it starts fresh. Keep the file in one place.
 
-Either way the app still works perfectly — it just won't remember your filter next time.
+Either way the app still works perfectly — it just won't remember your prompt next time. If you're mid-prompt when you spot that banner, copy your prompt out before closing the tab.

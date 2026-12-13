@@ -6,15 +6,15 @@
 
 ## Project Overview
 
-Image Prompt Selector is a single-purpose browser app that presents a curated visual-style taxonomy (282 descriptors across 14 categories) so an operator can find the exact wording to stylize an image-generation prompt. It is built on the same framework as Learning Demand Targets and MP3 Transcriber Standalone: React + TypeScript + Vite, browser-only persistence, and a single-file HTML deliverable.
+Image Prompt Selector is a single-purpose browser app that presents a curated visual-style taxonomy (282 descriptors across 14 categories) and lets an operator assemble those descriptors, together with their own description, into an image-generation prompt they can copy in one click. It is built on the same framework as Learning Demand Targets and MP3 Transcriber Standalone: React + TypeScript + Vite, browser-only persistence, and a single-file HTML deliverable.
 
 The taxonomy is generated from an Obsidian note (`Taxonomy Details.md`) into `src/data/seed-taxonomy.json` by `scripts/parse-taxonomy.js`; the app itself reads only the generated JSON.
 
 ## Tech Stack
 
 - **Framework**: React 19 + TypeScript 7 + Vite 8 + Tailwind CSS 4 + `lucide-react`
-- **Persistence**: Automatic browser `localStorage` under the single key `image_prompt_selector_v1_state`, holding `{ schemaVersion, selectedCategoryId, query }`. No mirrored `_progress` / `_notes` keys, because the app does not import user files.
-- **Standalone Bundler**: Single-file HTML output (`scripts/build-standalone.mjs` -> `image-prompt-selector-standalone.html`, 325.8 KB).
+- **Persistence**: Automatic browser `localStorage` under the single key `image_prompt_selector_v1_state`, holding `{ schemaVersion, selectedCategoryId, query, basePrompt, selectedTermIds }`. No mirrored `_progress` / `_notes` keys, because the app does not import user files.
+- **Standalone Bundler**: Single-file HTML output (`scripts/build-standalone.mjs` -> `image-prompt-selector-standalone.html`, 333.9 KB).
 - **Linting**: `oxlint` via `.oxlintrc.json`.
 - **Mobile build**: none. The desktop file uses responsive Tailwind breakpoints (`sm:`, `lg:`).
 
@@ -37,7 +37,7 @@ npm run parse-taxonomy    # Regenerate src/data/seed-taxonomy.json from Taxonomy
 - `public/favicon.svg`: Page icon. Inlined as a data URI by the standalone bundler.
 - `scripts/build-standalone.mjs`: Component 7 — inlines `dist/` CSS and module JS into `image-prompt-selector-standalone.html` and fails the build if any asset is left as a separate file.
 - `scripts/parse-taxonomy.js`: Component 6 — parses the Markdown table in `Taxonomy Details.md` into `src/data/seed-taxonomy.json`.
-- `src/App.tsx`: Component 1 — application shell. Owns hydration, the persistence effect, the storage-blocked banner, category filter state, search state and the term grid.
+- `src/App.tsx`: Component 1 — application shell. Owns hydration, the persistence effect, the storage-blocked banner, category filter state, search state, base prompt text, the selected-descriptor list, and the header.
 - `src/main.tsx`: React root; imports `./index.css`.
 - `src/index.css`: Tailwind entry (`@import "tailwindcss"`) plus the `body` base layer.
 - `src/data/`:
@@ -47,7 +47,11 @@ npm run parse-taxonomy    # Regenerate src/data/seed-taxonomy.json from Taxonomy
 - `src/utils/`:
   - `storage.ts`: Component 4 — `safeGetItem`, `safeSetItem`, `loadJson`, `loadPersistedState`, `savePersistedState`, `clearPersistedState`, `SCHEMA_VERSION`, `DEFAULT_APP_STATE`.
   - `clipboard.ts`: Component 5 — `copyTextToClipboard`, async clipboard with a `document.execCommand('copy')` fallback for `file://`.
-- `src/components/`: *(planned)* — `App.tsx` currently renders the whole UI. Split as the prompt builder is added.
+  - `prompt.ts`: Component 11 — `assemblePrompt`, the pure join of base text and selected descriptors.
+- `src/components/`:
+  - `CategoryFilter.tsx`: Component 8 — the `All (282)` pill plus one pill per category.
+  - `TermCard.tsx`: Component 9 — one descriptor card; the whole card toggles selection.
+  - `PromptBuilder.tsx`: Component 10 — the fixed bottom dock: base-prompt textarea, selected chips, live preview, **`Copy Prompt`** and **`Clear All`**.
 - `src/services/`: *(planned)* — needed only when the AI enhancement layer lands.
 
 ## Documentation Sync Rule (Mandatory)

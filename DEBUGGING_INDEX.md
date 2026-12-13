@@ -10,22 +10,27 @@
 
 ## Component 1: `src/App.tsx` (Application Shell, State & Persistence)
 
-*Every item below is rendered directly by `App.tsx`; the app has no `src/components/` directory yet.*
+*`App.tsx` owns all state and composes the three UI components (8, 9, 10); the items below are its own logic and the header it still renders directly.*
 
-- **1.1 Synchronous Hydration:** `const [hydrated] = useState(loadPersistedState)` reads `image_prompt_selector_v1_state` during the first render, so the saved category and search text are on screen immediately with no spinner and no flicker.
-- **1.2 Automatic Persistence Effect:** `useEffect` keyed on `[selectedCategoryId, query]` calls `savePersistedState({ schemaVersion: SCHEMA_VERSION, selectedCategoryId, query })` after every change.
-- **1.3 Storage-Blocked Banner:** When `savePersistedState()` returns `false`, `storageBlocked` flips to `true` and an amber `role="status"` strip (`AlertTriangle` icon, text `#fee685` on an `amber-500` `#fe9a00` tint) appears below the header reading "Changes aren't being saved in this browser. Private windows and blocked site storage clear your filter and search when the tab closes."
+- **1.1 Synchronous Hydration:** `const [hydrated] = useState(loadPersistedState)` reads `image_prompt_selector_v1_state` during the first render, so the saved category, search text, base prompt and selected descriptors are on screen immediately with no spinner and no flicker.
+- **1.2 Automatic Persistence Effect:** `useEffect` keyed on `[selectedCategoryId, query, basePrompt, selectedTermIds]` calls `savePersistedState({ schemaVersion: SCHEMA_VERSION, selectedCategoryId, query, basePrompt, selectedTermIds })` after every change.
+- **1.3 Storage-Blocked Banner:** When `savePersistedState()` returns `false`, `storageBlocked` flips to `true` and an amber `role="status"` strip (`AlertTriangle` icon, text `#fee685` on an `amber-500` `#fe9a00` tint) appears below the header reading "Changes aren't being saved in this browser. Private windows and blocked site storage clear your prompt, picks, filter and search when the tab closes."
 - **1.4 Category Filter State:** `selectedCategoryId` holds `'all'` or a `Category.id`. Set by the pill click handlers in `1.8`.
 - **1.5 Search Query State:** `query` holds the raw search text, updated on every `onChange` of the search input.
 - **1.6 Filtered Term Computation:** `filteredTerms` (`useMemo` on `[query, selectedCategoryId]`) keeps a term when the category matches (or is `'all'`) **and** the trimmed lowercase query is a substring of its `descriptor`, `definition` **or** `category`. An empty query matches everything.
 - **1.7 Header & Seed Dataset Summary:** Sticky-styled `<header>` with the `Sparkles` logo tile, the `Image Prompt Selector` title, and the line `Seed Dataset: 282 descriptors across 14 categories`, read from `SEED_TAXONOMY.totalTerms` / `totalCategories`.
 - **1.8 Search Input:** `<input type="search">` with the `Search` icon and placeholder `Search descriptors or definitions...`. Full-width on small screens, `sm:w-80` above.
-- **1.9 Category Pill Row:** An `All (282)` pill with the `Tag` icon, followed by one pill per category labelled `<Name> (<count>)`. The selected pill is indigo `#615fff` with white text; the rest are slate `#0f172b` with a `#1d293d` border.
+- **1.9 Category Pill Row:** An `All (282)` pill with the `Tag` icon, followed by one pill per category labelled `<Name> (<count>)`. The selected pill is indigo `#615fff` with white text; the rest are slate `#0f172b` with a `#1d293d` border. Rendered by `CategoryFilter.tsx` (Component 8).
 - **1.10 Result Count Line:** `Showing <n> of 282 terms`, where `<n>` is `filteredTerms.length`.
-- **1.11 Term Card Grid:** Responsive grid — one column at base, `sm:grid-cols-2`, `lg:grid-cols-3`. Each card shows the descriptor as an `<h2>`, the category name in a badge, and the definition as body text.
+- **1.11 Term Card Grid:** Responsive grid — one column at base, `sm:grid-cols-2`, `lg:grid-cols-3`. Each card is rendered by `TermCard.tsx` (Component 9).
 - **1.12 Definition Tooltip:** Each card carries `title={term.definition}`, so the browser's native tooltip repeats the definition on hover.
 - **1.13 Empty Result State:** When no term matches, the grid renders nothing and only `Showing 0 of 282 terms` remains. *(No dedicated empty-state message — planned.)*
-- **1.14 Term Selection & Prompt Builder:** *(planned)* — selecting descriptors into a prompt, chip reordering, autocomplete and clipboard copy are described in `IDEA.md` and not yet built.
+- **1.14 Term Selection State:** `selectedTermIds: string[]` holds the picked `Term.id` values **in the order the user clicked them**, which is the order they appear in the prompt. `toggleTerm` adds an id or removes it if already present; `removeTerm` removes one; `clearAll` empties the list and the base prompt together.
+- **1.15 Stale Selection Pruning:** The `useState` initializer filters hydrated `selectedTermIds` against `SEED_TAXONOMY.terms`, so ids that disappeared after a `npm run parse-taxonomy` are dropped silently instead of rendering an empty chip.
+- **1.16 Base Prompt State:** `basePrompt` holds the user's own description, typed in the prompt dock textarea and persisted with everything else.
+- **1.17 Assembled Prompt Derivation:** `assembledPrompt` (`useMemo` on `[basePrompt, selectedTerms]`) calls `assemblePrompt()` (Component 11) to join the base text and the selected descriptors with `, `.
+- **1.18 Selected-Term Resolution:** `selectedTerms` (`useMemo` on `[selectedTermIds]`) maps ids back to `Term` objects and drops any that cannot be resolved, so the chips and the prompt can never contain an unknown id.
+- **1.19 Dock Clearance Padding:** `<main>` carries `pb-64` (256px) so the fixed prompt dock (173px tall) cannot cover the last row of cards when the page is scrolled to the bottom.
 
 ---
 
@@ -50,17 +55,18 @@
 - **4.1 Key Namespace:** Every key is prefixed `image_prompt_selector_v1_`; the only slice is `state`, giving the full key `image_prompt_selector_v1_state`.
 - **4.2 `safeGetItem` / `safeSetItem`:** Wrap `localStorage` in `try`/`catch`. `safeSetItem` returns `false` on `SecurityError` (blocked storage) or `QuotaExceededError` instead of throwing.
 - **4.3 `loadJson`:** Returns the supplied fallback when the value is missing or when `JSON.parse` throws, so a corrupted value cannot block startup.
-- **4.4 `loadPersistedState`:** Reads the state slice, type-checks `selectedCategoryId` and `query` individually, and falls back to `DEFAULT_APP_STATE` (`'all'`, empty string) per field.
+- **4.4 `loadPersistedState`:** Reads the state slice and type-checks every field independently — `selectedCategoryId` and `query` as strings, `basePrompt` as a string, `selectedTermIds` as an array filtered down to string members — falling back to `DEFAULT_APP_STATE` per field.
 - **4.5 `savePersistedState`:** Serializes `PersistedAppState` and returns `safeSetItem`'s boolean, which drives `1.3`.
-- **4.6 `clearPersistedState`:** Removes only this app's key, leaving other apps on the same origin untouched. *(Not yet wired to any UI control.)*
+- **4.6 `clearPersistedState`:** Removes only this app's key, leaving other apps on the same origin untouched. *(Not yet wired to any UI control; the **`Clear All`** button in `10.4` clears state in memory, which the persistence effect then writes.)*
 - **4.7 `SCHEMA_VERSION`:** Currently `1`. Bump it and add a migration when `PersistedAppState` changes incompatibly.
+- **4.8 Additive Schema Compatibility:** `basePrompt` and `selectedTermIds` were added without bumping the version, because `4.4` validates each field on its own: state written by the earlier build simply loads with the new fields at their defaults.
 
 ---
 
 ## Component 5: `src/utils/clipboard.ts` (Clipboard Helper)
 
 - **5.1 `copyTextToClipboard`:** Tries `navigator.clipboard.writeText` first, then falls back to a hidden off-screen `<textarea>` plus `document.execCommand('copy')` so copying also works from `file://`, where the page is not a secure context. Returns a boolean.
-- **5.2 Not Yet Wired:** No button calls this helper yet; it exists for the prompt builder *(planned)*.
+- **5.2 Caller:** The **`Copy Prompt`** button in `10.3`. Both paths require a genuine user gesture; a click dispatched from script without user activation returns `false` and surfaces as **`Copy failed`**.
 
 ---
 
@@ -83,4 +89,38 @@
 - **7.4 Leftover-File Guard:** Fails with `Not inlined (raise build.assetsInlineLimit or remove the reference): …` if any non-JS/CSS file remains in `dist/assets/`, if any `src=` / `href=` / CSS `url()` still points at a local file, or if the JS contains `new URL(…, import.meta.url)`.
 - **7.5 `$`-Safe & Script-Tag Escaping:** Every `String.prototype.replace` is given a function callback so `$&`, `$1` and `$'` in minified code are not re-interpreted, and `</script>` inside inlined code is rewritten to `<\/script>`.
 - **7.6 Variant Globals:** Inserts `<script>window.__APP_VARIANT__ = "desktop";</script>` at the top of `<head>`. `VARIANTS` holds only `desktop`; this app has no mobile build.
-- **7.7 Output & Size Log:** Writes `image-prompt-selector-standalone.html` to the project root and logs its size (currently 325.8 KB).
+- **7.7 Output & Size Log:** Writes `image-prompt-selector-standalone.html` to the project root and logs its size (currently 333.9 KB).
+
+---
+
+## Component 8: `src/components/CategoryFilter.tsx` (Category Pill Row)
+
+- **8.1 All Pill:** Renders `All (<totalTerms>)` with the `Tag` icon; calls `onSelect('all')`.
+- **8.2 Category Pills:** One pill per `Category`, labelled `<name> (<count>)`, calling `onSelect(category.id)`. Selection is single-choice — clicking a pill replaces the filter rather than adding to it.
+- **8.3 Active Styling:** The active pill is `bg-indigo-500` `#615fff` with white text; inactive pills are `bg-slate-900` `#0f172b` with a `#1d293d` border and `#cad5e2` text.
+
+---
+
+## Component 9: `src/components/TermCard.tsx` (Descriptor Card)
+
+- **9.1 Whole-Card Toggle:** The card is a `<button>` calling `onToggle(term.id)`, so the entire card area selects or deselects the descriptor.
+- **9.2 Selected State:** When selected the card takes an indigo border, an `indigo-500/10` fill and a `ring-1` highlight, and carries `aria-pressed="true"` for assistive tech and for testing.
+- **9.3 Badge Affordance:** The top-right badge shows the category name behind a `Plus` icon when unselected and a `Check` icon on an indigo fill when selected.
+- **9.4 Definition & Tooltip:** The definition renders as body text and is repeated in the native `title` tooltip.
+
+---
+
+## Component 10: `src/components/PromptBuilder.tsx` (Fixed Prompt Dock)
+
+- **10.1 Base Prompt Textarea:** Two-row resizable `<textarea>`, placeholder `Describe your image, then click descriptors above to add them...`, calling `onBasePromptChange` on every keystroke.
+- **10.2 Selected Chips:** One chip per selected descriptor, in pick order, each a button carrying an `X` icon and the tooltip `Remove <descriptor>`; clicking it calls `onRemoveTerm`. A counter to their left reads `No descriptors selected` or `<n> selected`.
+- **10.3 `Copy Prompt` Button:** Calls `copyTextToClipboard` (`5.1`) with the assembled prompt, then shows **`Copied!`** with a `Check` icon, or **`Copy failed`** with an `X` icon, reverting after 2000 ms. Disabled while the assembled prompt is empty.
+- **10.4 `Clear All` Button:** Guarded by `window.confirm('Clear your prompt text and all selected descriptors?')`; on confirm it clears both the chips and the textarea. Disabled while there is nothing to clear. Cancelling leaves everything untouched.
+- **10.5 Live Preview:** A monospace, `select-all`, scrollable block showing the assembled prompt, or the placeholder `Your prompt will appear here.` when empty.
+- **10.6 Timer Cleanup:** The copy-state reset timer is stored in a ref and cleared on unmount so it cannot fire against an unmounted component.
+
+---
+
+## Component 11: `src/utils/prompt.ts` (Prompt Assembly)
+
+- **11.1 `assemblePrompt(basePrompt, descriptors)`:** Trims every part, drops the empty ones, and joins the rest with `, `. A prompt with no base text is therefore just the descriptors, and no stray leading or doubled separator is ever produced. Pure function, no browser dependency.

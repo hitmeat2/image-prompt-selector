@@ -33,15 +33,20 @@ Current practice — each author inventing descriptive language from memory — 
 - A category filter and a free-text search that reads descriptor, definition **and** category name together, so authors find terms by intent rather than by remembering the label. The live result count is always on screen.
 - Definitions are searchable, which surfaces relevant terms an author did not know to ask for — directly addressing failure 2 by making the shared vocabulary discoverable instead of merely available.
 
-### Pillar 3: Resilience and Zero Data Risk
+### Pillar 3: Assisted Prompt Assembly
 
-- Browsing position (category and search text) is written to browser `localStorage` on every change and restored synchronously on load, so a reload, tab close or browser restart costs nothing.
+- Authors write their subject in their own words and click descriptors to attach them; the application assembles the finished prompt live and copies it in one click. The vocabulary is therefore applied correctly by construction, rather than retyped from memory — the step where house terminology was previously lost.
+- Descriptor order follows the order the author selected, giving deliberate control over emphasis, and any descriptor can be removed from the assembled prompt without retyping the rest.
+
+### Pillar 4: Resilience and Zero Data Risk
+
+- Browsing position, the author's prompt text and their selected descriptors are written to browser `localStorage` on every change and restored synchronously on load, so a reload, tab close or browser restart never costs a half-written prompt.
 - Storage failures degrade gracefully: if a browser blocks or exhausts storage, the application stays fully usable and displays a non-blocking warning rather than failing.
-- **No user content is held at risk** because the application stores none. The taxonomy is compiled into the deliverable and is read-only at runtime.
+- **No user content is held at risk** because none leaves the machine. The only data stored is the author's own draft prompt and their current view, in their own browser.
 
-### Pillar 4: Standalone Portability
+### Pillar 5: Standalone Portability
 
-- The deliverable is **one self-contained 325.8 KB HTML file** with zero external requests — no CDN, no API, no fonts fetched at runtime. It is opened by double-click.
+- The deliverable is **one self-contained 333.9 KB HTML file** with zero external requests — no CDN, no API, no fonts fetched at runtime. It is opened by double-click.
 - The same file can be dropped onto any static web server (IIS, nginx, Apache, an internal share) with no server-side code, and needs no environment variables or configuration to run. This removes failure 4 and makes the capability deployable to offline and restricted workstations.
 
 ---
@@ -65,4 +70,4 @@ Current practice — each author inventing descriptive language from memory — 
 
 ### Current Maturity
 
-The capability as deployed today is a **reference browser**: it delivers Pillars 1 through 4 for *finding* vocabulary. The prompt-assembly layer — selecting descriptors into a prompt, one-click copy, and optional AI-assisted prompt enhancement against a local or OpenAI-compatible endpoint — is specified and *(planned)*, not yet released. Stating this plainly keeps the brief honest about what a user receives now.
+The capability as deployed today covers the full path from intent to finished prompt: find the vocabulary, assemble it with the author's own wording, and copy the result. Remaining roadmap items — editing the taxonomy from within the app, per-descriptor weighting and generator-specific presets, and optional AI-assisted prompt enhancement against a local or OpenAI-compatible endpoint — are specified and *(planned)*, not yet released. Stating this plainly keeps the brief honest about what a user receives now.

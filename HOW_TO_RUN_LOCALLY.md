@@ -42,7 +42,7 @@ Navigate to **[http://localhost:3000](http://localhost:3000)** in Chrome, Edge, 
 
 1. Generate the single-file bundle: `npm run build`
 2. Open `<app-root>/image-prompt-selector-standalone.html` directly in Chrome, Edge, or Firefox (or serve it from any static web server; see `DEPLOYMENT_GUIDE.md`).
-3. Your selected category and your search text persist in `localStorage` under `image_prompt_selector_v1_state`, so closing the tab or the whole browser and reopening the file restores exactly where you were.
+3. Your selected category, search text, prompt description and chosen descriptors persist in `localStorage` under `image_prompt_selector_v1_state`, so closing the tab or the whole browser and reopening the file restores exactly where you were.
 
 The dev server and the standalone file are **different origins**, so each keeps its own saved state. Work done at `http://localhost:3000` does not appear in the double-clicked file, and vice versa.
 
@@ -95,7 +95,9 @@ The script prints `Parsed 282 terms across 14 categories -> src\data\seed-taxono
 |---|---|---|
 | `'npm' is not recognized` | Node.js is not in `PATH`. | Verify `node -v` and reopen your terminal. |
 | Port `3000` already in use | Another Vite server is running. | Vite picks the next port, or stop the other server with `Ctrl + C`. |
-| Filter and search reset on every reload | Site storage is blocked, or you are in a Private/Incognito window. | The amber "Changes aren't being saved in this browser" banner confirms it. Use a standard browser profile and allow site data. |
+| Filter, search and prompt reset on every reload | Site storage is blocked, or you are in a Private/Incognito window. | The amber "Changes aren't being saved in this browser" banner confirms it. Use a standard browser profile and allow site data. |
+| **`Copy Prompt`** shows `Copy failed` | The browser refused both `navigator.clipboard.writeText` and the `execCommand('copy')` fallback — usually no user gesture, or a hardened clipboard policy. | Select the preview text and press `Ctrl + C`. In automated tests, dispatch a real input event rather than calling `.click()` from script. |
+| A previously selected descriptor disappeared | The taxonomy was regenerated and that term's id changed or was removed. | Expected: stale ids are pruned on load (Debugging Index `1.15`). Re-pick the descriptor. |
 | Dev server shows different data than the standalone file | `http://localhost:3000` and `file://` are separate storage origins. | Expected. Test persistence in whichever one you are shipping. |
 | `Missing dist/index.html. Run "npm run build:dist" first.` | `scripts/build-standalone.mjs` was run on its own. | Run `npm run build`, which performs both steps in order. |
 | `Not inlined (raise build.assetsInlineLimit or remove the reference): …` | A new asset was emitted as a separate file, breaking the single-file rule. | Raise `build.assetsInlineLimit` in `vite.config.ts`, or import the asset from `src/assets/` instead of `public/`. |

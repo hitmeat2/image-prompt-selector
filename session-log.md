@@ -1,5 +1,20 @@
 # Image Prompt Selector — Session Log
 
+## 2026-12-12 — Prompt construction engine (roadmap Phase 3 core)
+
+- **Changed:** The app now assembles and copies prompts, not just browses vocabulary.
+  - Term cards are clickable toggles that add or remove a descriptor, showing an indigo border, ring and check badge when selected (`9.1`–`9.4`).
+  - New fixed bottom dock: base-prompt textarea, removable chips in pick order, live monospace preview, **`Copy Prompt`** and **`Clear All`** (`10.1`–`10.6`). `Clear All` confirms before discarding work; both buttons disable while the prompt is empty.
+  - Split the UI out of `App.tsx` into `src/components/` — `CategoryFilter.tsx` (Component 8), `TermCard.tsx` (9), `PromptBuilder.tsx` (10) — and added `src/utils/prompt.ts` with the pure `assemblePrompt` (11).
+  - `PersistedAppState` gained `basePrompt` and `selectedTermIds`; both are validated per field, so no schema bump was needed (`1.14`–`1.19`, `4.4`, `4.8`).
+  - `src/utils/clipboard.ts` is now wired to a real button (`5.2`); the storage-blocked banner text now names the prompt and picks (`1.3`).
+- **Docs updated:** `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `DEBUGGING_INDEX.md`, `HOW_TO_RUN_LOCALLY.md`, `HOW_TO_GUIDE.md` (rewritten: new sections 5–6, renumbered matrix and Not Yet Built), `DEPLOYMENT_GUIDE.md`, `Informationals/New User Guide — Image Prompt Selector.md` (rewritten walkthrough), `Informationals/Executive Summary — Image Prompt Selector.md` (new Pillar 3, pillars renumbered, maturity rewritten), all nine Obsidian mirrors, and `IPS — How-To Flowchart Image Prompt.md`.
+- **Verified:** `npm run build` with `tsc -b` clean; standalone file is now 333.9 KB. From `file://`: selected `Film Noir`, `Golden Hour Sunset` and `grainy film texture`, confirmed the chips, the `3 selected` counter and the assembled preview; reloaded and confirmed the textarea, chips and selection all restored from `image_prompt_selector_v1_state`; clicked **`Copy Prompt`** with a real mouse event and pasted the clipboard back to confirm the exact text; confirmed **`Clear All`** prompts, that Cancel preserves and OK clears; confirmed a card toggles on and off. Measured the footer against the viewport to confirm `pb-64` clears the dock at 1280×900.
+- **Follow-ups:**
+  - `oxlint` reports one `react(set-state-in-effect)` warning for the persistence effect in `App.tsx`. It is inherent to reporting the result of an external write and is the framework's prescribed pattern; left as is.
+  - `navigator.clipboard.writeText` is refused from `file://`; the `execCommand` fallback carries the copy. A synthetic click without user activation returns `Copy failed` — expected, and now documented.
+  - Chip reordering, per-term weighting, negative prompt and generator presets remain unbuilt; `SelectedTerm` and `PromptConfig` are still their unconsumed contract.
+
 ## 2026-12-12 — Framework cleanup, conformance and first doc set
 
 - **Changed:** Brought the project onto the Web App Framework.

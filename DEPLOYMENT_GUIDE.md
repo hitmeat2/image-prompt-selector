@@ -2,7 +2,7 @@
 
 > **Document:** Deployment Guide  
 > **Project:** Image Prompt Selector  
-> **Target File:** `image-prompt-selector-standalone.html` (325.8 KB)  
+> **Target File:** `image-prompt-selector-standalone.html` (333.9 KB)  
 > **Audience:** Developers and whoever hosts the app  
 > **Parent Hub:** [[IPS — Overview]]  
 > **Date:** December 2026  
@@ -20,12 +20,12 @@ npm run build
 `npm run build` runs `tsc -b`, then `vite build` into `dist/`, then `node scripts/build-standalone.mjs`. It prints the result:
 
 ```text
-Built standalone bundle: <app-root>\image-prompt-selector-standalone.html (325.8 KB)
+Built standalone bundle: <app-root>\image-prompt-selector-standalone.html (333.9 KB)
 ```
 
 | Output | Size | Contents |
 |---|---|---|
-| `image-prompt-selector-standalone.html` | 325.8 KB | The whole app: inlined CSS (17.97 kB), inlined module JS (302.48 kB) including React and the 282-term taxonomy, and the favicon as a data URI |
+| `image-prompt-selector-standalone.html` | 333.9 KB | The whole app: inlined CSS (20.49 kB), inlined module JS (308.29 kB) including React and the 282-term taxonomy, and the favicon as a data URI |
 | `dist/` | same assets, unbundled | `index.html` plus `assets/*.css` and `assets/*.js`, for Method B |
 
 There is **no mobile build**. `VARIANTS` in `scripts/build-standalone.mjs` contains only `desktop`; the single file uses responsive breakpoints instead. Re-measure the size after each build and update this table if it moves by more than ~10%.
@@ -51,7 +51,7 @@ The built `image-prompt-selector-standalone.html` is committed to the repository
 | Feature | Used today? | Note |
 |---|---|---|
 | `localStorage` | Yes | Works from `file://` |
-| Clipboard API | Not yet wired | `src/utils/clipboard.ts` already falls back to `document.execCommand('copy')` for this exact case |
+| Clipboard API | Yes, by **`Copy Prompt`** | Verified working from `file://`: `src/utils/clipboard.ts` falls back to `document.execCommand('copy')` when `navigator.clipboard` rejects. Needs a genuine user click |
 | Microphone / camera / wake lock | No | Would require Method B over HTTPS |
 | `fetch` of local files | No | Blocked from `file://`; load user data via `<input type="file">` if ever needed |
 
@@ -78,11 +78,12 @@ npm run build:dist    # dist/ folder, copy its contents to the web root
 ```html
 <iframe
   src="https://<host>/<path>/image-prompt-selector-standalone.html"
+  allow="clipboard-write"
   style="width:100%;height:850px;border:none;">
 </iframe>
 ```
 
-Add `allow="clipboard-write"` once the *(planned)* copy button exists.
+`allow="clipboard-write"` is required for the **`Copy Prompt`** button to work inside an iframe.
 
 ---
 
@@ -100,14 +101,18 @@ The app accepts no URL parameters today. Selected category and search text are p
 
 Run through this after every build, before handing the file to anyone:
 
-- [ ] `npm run build` completes and prints a size within ~10% of 325.8 KB, or the change is explained.
+- [ ] `npm run build` completes and prints a size within ~10% of 333.9 KB, or the change is explained.
 - [ ] The bundler printed no `Not inlined (…)` error.
 - [ ] Open the file by double-click (`file://`): the app renders with no console errors.
 - [ ] DevTools → **Network**: no failed or external requests (expect only the document itself).
 - [ ] Header reads `Seed Dataset: 282 descriptors across 14 categories`, and the grid shows 282 cards.
 - [ ] Clicking a category pill filters the grid and the count line updates.
 - [ ] Typing in the search box filters by descriptor, definition and category.
-- [ ] Set a category and a search term, fully close and reopen the browser: both are restored.
+- [ ] Clicking a term card selects it (indigo border, check badge) and adds a chip to the prompt dock; clicking again removes it.
+- [ ] Typing in the dock textarea and selecting descriptors updates the live preview, joined with `, `.
+- [ ] **`Copy Prompt`** reports **`Copied!`** and the clipboard holds the previewed text when pasted elsewhere.
+- [ ] **`Clear All`** asks for confirmation; Cancel changes nothing, OK empties the textarea and all chips.
+- [ ] Set a category, a search term, prompt text and descriptors, fully close and reopen the browser: all four are restored.
 - [ ] In a Private / Incognito window, the app still loads and works.
 
 ---
@@ -126,7 +131,7 @@ Run through this after every build, before handing the file to anyone:
 
 | Symptom | Cause | Solution |
 |---|---|---|
-| Blank page after double-click | The browser blocked local file scripts, or the file is truncated. | Check the console; re-copy the file and confirm it is ~325.8 KB. |
+| Blank page after double-click | The browser blocked local file scripts, or the file is truncated. | Check the console; re-copy the file and confirm it is ~333.9 KB. |
 | Amber "Changes aren't being saved" banner | Private window, or site data blocked for this origin. | Use a standard window, or allow site data for the file / host. |
 | Filter resets every time the app opens | The file is being opened from a different folder, or a different browser, each time. | Keep the file in one fixed location and open it with one browser. |
 | Users see an old version after an update | The browser cached the HTML under the same file name. | Hard-refresh (`Ctrl + Shift + R`) or set short cache headers. |

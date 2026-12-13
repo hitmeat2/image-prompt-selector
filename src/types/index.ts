@@ -48,10 +48,14 @@ export interface PromptConfig {
 /**
  * Everything written to localStorage key `image_prompt_selector_v1_state`.
  * Bump SCHEMA_VERSION in src/utils/storage.ts and migrate on load if this shape
- * changes incompatibly.
+ * changes incompatibly. Adding a new field with a safe per-field default (as
+ * basePrompt and selectedTermIds were) is backward compatible and needs no bump:
+ * loadPersistedState() validates each field independently.
  */
 export interface PersistedAppState {
   schemaVersion: number
   selectedCategoryId: string
   query: string
+  basePrompt: string        // The user's own description, typed into the prompt builder
+  selectedTermIds: string[] // Term.id values, in the order the user picked them
 }

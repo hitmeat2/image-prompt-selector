@@ -1,14 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, Search, Sparkles, Tag } from 'lucide-react'
+import { AlertTriangle, Search, Sparkles } from 'lucide-react'
 import { SEED_TAXONOMY } from './data/seed-taxonomy'
+import { CategoryFilter } from './components/CategoryFilter'
+import { PromptBuilder } from './components/PromptBuilder'
+import { TermCard } from './components/TermCard'
 import { SCHEMA_VERSION, loadPersistedState, savePersistedState } from './utils/storage'
+import { assemblePrompt } from './utils/prompt'
 
 function App() {
-  // Synchronous hydration: the saved filter and search are on screen in the
-  // first render, so there is no spinner and no flicker.
+  // Synchronous hydration: the saved filter, search, prompt text and picks are on
+  // screen in the first render, so there is no spinner and no flicker.
   const [hydrated] = useState(loadPersistedState)
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>(hydrated.selectedCategoryId)
   const [query, setQuery] = useState(hydrated.query)
+  const [basePrompt, setBasePrompt] = useState(hydrated.basePrompt)
+  const [selectedTermIds, setSelectedTermIds] = useState<string[]>(() =>
+    // Drop ids that no longer exist, e.g. after the taxonomy was regenerated.
+    hydrated.selectedTermIds.filter((id) => SEED_TAXONOMY.terms.some((term) => term.id === id)),
+  )
   const [storageBlocked, setStorageBlocked] = useState(false)
 
   // Persist on every change. A refused write flips the banner rather than throwing.
@@ -17,9 +26,11 @@ function App() {
       schemaVersion: SCHEMA_VERSION,
       selectedCategoryId,
       query,
+      basePrompt,
+      selectedTermIds,
     })
     setStorageBlocked(!saved)
-  }, [selectedCategoryId, query])
+  }, [selectedCategoryId, query, basePrompt, selectedTermIds])
 
   const filteredTerms = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -35,6 +46,35 @@ function App() {
       )
     })
   }, [query, selectedCategoryId])
+
+  // Selected chips keep the order the user picked them, not taxonomy order.
+  const selectedTerms = useMemo(
+    () =>
+      selectedTermIds
+        .map((id) => SEED_TAXONOMY.terms.find((term) => term.id === id))
+        .filter((term) => term !== undefined),
+    [selectedTermIds],
+  )
+
+  const assembledPrompt = useMemo(
+    () => assemblePrompt(basePrompt, selectedTerms.map((term) => term.descriptor)),
+    [basePrompt, selectedTerms],
+  )
+
+  function toggleTerm(termId: string) {
+    setSelectedTermIds((current) =>
+      current.includes(termId) ? current.filter((id) => id !== termId) : [...current, termId],
+    )
+  }
+
+  function removeTerm(termId: string) {
+    setSelectedTermIds((current) => current.filter((id) => id !== termId))
+  }
+
+  function clearAll() {
+    setSelectedTermIds([])
+    setBasePrompt('')
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -76,40 +116,18 @@ function App() {
           <span className="mx-auto flex max-w-6xl items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             Changes aren&apos;t being saved in this browser. Private windows and blocked site
-            storage clear your filter and search when the tab closes.
+            storage clear your prompt, picks, filter and search when the tab closes.
           </span>
         </div>
       )}
 
-      <main className="mx-auto max-w-6xl space-y-6 px-6 py-6">
-        <section className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedCategoryId('all')}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-              selectedCategoryId === 'all'
-                ? 'bg-indigo-500 text-white'
-                : 'border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
-            }`}
-          >
-            <Tag className="h-3.5 w-3.5" />
-            All ({SEED_TAXONOMY.totalTerms})
-          </button>
-          {SEED_TAXONOMY.categories.map((category) => (
-            <button
-              key={category.id}
-              type="button"
-              onClick={() => setSelectedCategoryId(category.id)}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
-                selectedCategoryId === category.id
-                  ? 'bg-indigo-500 text-white'
-                  : 'border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700'
-              }`}
-            >
-              {category.name} ({category.count})
-            </button>
-          ))}
-        </section>
+      <main className="mx-auto max-w-6xl space-y-6 px-6 py-6 pb-64">
+        <CategoryFilter
+          categories={SEED_TAXONOMY.categories}
+          totalTerms={SEED_TAXONOMY.totalTerms}
+          selectedCategoryId={selectedCategoryId}
+          onSelect={setSelectedCategoryId}
+        />
 
         <section>
           <div className="mb-3 text-xs text-slate-400">
@@ -117,27 +135,25 @@ function App() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filteredTerms.map((term) => (
-              <div
+              <TermCard
                 key={term.id}
-                title={term.definition}
-                className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 transition hover:border-slate-700"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-white">
-                    {term.descriptor}
-                  </h2>
-                  <span className="shrink-0 rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">
-                    {term.category}
-                  </span>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                  {term.definition}
-                </p>
-              </div>
+                term={term}
+                isSelected={selectedTermIds.includes(term.id)}
+                onToggle={toggleTerm}
+              />
             ))}
           </div>
         </section>
       </main>
+
+      <PromptBuilder
+        basePrompt={basePrompt}
+        onBasePromptChange={setBasePrompt}
+        selectedTerms={selectedTerms}
+        onRemoveTerm={removeTerm}
+        onClearAll={clearAll}
+        assembledPrompt={assembledPrompt}
+      />
     </div>
   )
 }
