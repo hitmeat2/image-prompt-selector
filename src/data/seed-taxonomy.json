@@ -1,0 +1,2661 @@
+{
+  "version": "1.0.0",
+  "source": "Taxonomy Details.md",
+  "generatedAt": "2026-11-20T18:07:10.581Z",
+  "totalCategories": 14,
+  "totalTerms": 282,
+  "categories": [
+    {
+      "id": "action-motion",
+      "name": "Action / Motion",
+      "slug": "action-motion",
+      "count": 7,
+      "accent": "emerald",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique",
+      "name": "Camera / Technique",
+      "slug": "camera-technique",
+      "count": 30,
+      "accent": "sky",
+      "isCustom": false
+    },
+    {
+      "id": "color-palette",
+      "name": "Color Palette",
+      "slug": "color-palette",
+      "count": 5,
+      "accent": "amber",
+      "isCustom": false
+    },
+    {
+      "id": "environment",
+      "name": "Environment",
+      "slug": "environment",
+      "count": 34,
+      "accent": "teal",
+      "isCustom": false
+    },
+    {
+      "id": "lighting",
+      "name": "Lighting",
+      "slug": "lighting",
+      "count": 12,
+      "accent": "fuchsia",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture",
+      "name": "Material / Texture",
+      "slug": "material-texture",
+      "count": 13,
+      "accent": "orange",
+      "isCustom": false
+    },
+    {
+      "id": "mood-atmosphere",
+      "name": "Mood / Atmosphere",
+      "slug": "mood-atmosphere",
+      "count": 4,
+      "accent": "violet",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory",
+      "name": "Prop / Accessory",
+      "slug": "prop-accessory",
+      "count": 15,
+      "accent": "cyan",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration",
+      "name": "Reference / Inspiration",
+      "slug": "reference-inspiration",
+      "count": 23,
+      "accent": "rose",
+      "isCustom": false
+    },
+    {
+      "id": "rendering-technical",
+      "name": "Rendering / Technical",
+      "slug": "rendering-technical",
+      "count": 3,
+      "accent": "indigo",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre",
+      "name": "Style / Genre",
+      "slug": "style-genre",
+      "count": 55,
+      "accent": "yellow",
+      "isCustom": false
+    },
+    {
+      "id": "subject-object",
+      "name": "Subject / Object",
+      "slug": "subject-object",
+      "count": 4,
+      "accent": "blue",
+      "isCustom": false
+    },
+    {
+      "id": "texture",
+      "name": "Texture",
+      "slug": "texture",
+      "count": 43,
+      "accent": "lime",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe",
+      "name": "Wardrobe",
+      "slug": "wardrobe",
+      "count": 34,
+      "accent": "pink",
+      "isCustom": false
+    }
+  ],
+  "terms": [
+    {
+      "id": "action-motion--beatboxing",
+      "index": 1,
+      "descriptor": "beatboxing",
+      "categoryId": "action-motion",
+      "category": "Action / Motion",
+      "definition": "Animated mouth-like element producing rhythmic “boom-tss” motions.",
+      "isCustom": false
+    },
+    {
+      "id": "action-motion--bobbing-to-the-groove",
+      "index": 2,
+      "descriptor": "bobbing to the groove",
+      "categoryId": "action-motion",
+      "category": "Action / Motion",
+      "definition": "Rhythmic up-and-down movement synced with music beats.",
+      "isCustom": false
+    },
+    {
+      "id": "action-motion--body-popping",
+      "index": 3,
+      "descriptor": "body-popping",
+      "categoryId": "action-motion",
+      "category": "Action / Motion",
+      "definition": "Quick, jerky dance-style movements that emphasize elasticity.",
+      "isCustom": false
+    },
+    {
+      "id": "action-motion--cassette-door-flips-like-a-rapping-mouth",
+      "index": 4,
+      "descriptor": "cassette door flips like a rapping mouth",
+      "categoryId": "action-motion",
+      "category": "Action / Motion",
+      "definition": "Door opens/closes with rapid, mouth-like articulation, adding humor.",
+      "isCustom": false
+    },
+    {
+      "id": "action-motion--hovering",
+      "index": 5,
+      "descriptor": "hovering",
+      "categoryId": "action-motion",
+      "category": "Action / Motion",
+      "definition": "Floating in place without contact with a surface.",
+      "isCustom": false
+    },
+    {
+      "id": "action-motion--mid-air",
+      "index": 6,
+      "descriptor": "mid-air",
+      "categoryId": "action-motion",
+      "category": "Action / Motion",
+      "definition": "Positioned suspended above the ground.",
+      "isCustom": false
+    },
+    {
+      "id": "action-motion--ripping-figure-eights",
+      "index": 7,
+      "descriptor": "ripping figure-eights",
+      "categoryId": "action-motion",
+      "category": "Action / Motion",
+      "definition": "Performing fast, looping skate-board-like maneuvers in a figure-eight pattern.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--85-mm-focal-length",
+      "index": 8,
+      "descriptor": "85 mm focal length",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Medium-telephoto lens that compresses space and isolates the subject.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--back-seat-perspective",
+      "index": 9,
+      "descriptor": "back-seat perspective",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Viewpoint looking from inside the rear seat toward the interior.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--beautiful-bokeh",
+      "index": 10,
+      "descriptor": "beautiful bokeh",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Soft, out-of-focus light circles from background highlights, adding aesthetic quality.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--birds-eye-view-top-down",
+      "index": 11,
+      "descriptor": "Bird's-Eye View (Top-Down)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Direct 90-degree overhead perspective looking straight down onto the scene.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--bust-shot-medium-close-up",
+      "index": 12,
+      "descriptor": "Bust Shot (Medium Close-Up)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Framing from the chest/bust upward, balancing facial expression with wardrobe.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--cowboy-shot-american-shot",
+      "index": 13,
+      "descriptor": "Cowboy Shot (American Shot)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Framing from mid-thigh up, ideal for showcasing hand placement, hip accessories, and stance.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--deep-depth-of-field",
+      "index": 14,
+      "descriptor": "deep depth of field",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Sharp focus extending from foreground to background (contrasts with the bokeh).",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--depth-of-field-blur",
+      "index": 15,
+      "descriptor": "Depth-of-Field Blur",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Soft focus on the ocean, waves, distant foliage, and sky to elevate the main character and tree.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--dolly-tracking-shot",
+      "index": 16,
+      "descriptor": "Dolly / Tracking Shot",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Camera physically traveling smoothly through space alongside or toward a moving subject.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--dutch-angle-canted",
+      "index": 17,
+      "descriptor": "Dutch Angle (Canted)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Tilted off-axis horizon line creating psychological tension, imbalance, or dynamic action.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--dynamic-camera-weave",
+      "index": 18,
+      "descriptor": "dynamic camera weave",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Fluid, circling camera motion that creates a sense of playfulness.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--extreme-close-up-ecu",
+      "index": 19,
+      "descriptor": "Extreme Close-Up (ECU)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Tight framing on a single facial feature or minute detail filling the entire frame.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--extreme-long-shot-establishing-shot",
+      "index": 20,
+      "descriptor": "Extreme Long Shot (Establishing Shot)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Subject appears small or distant within a vast landscape, emphasizing scale and setting.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--eye-level-shot",
+      "index": 21,
+      "descriptor": "Eye-Level Shot",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Neutral viewpoint at direct eye height, creating an intimate, natural connection.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--f-2-4-aperture",
+      "index": 22,
+      "descriptor": "f/2.4 aperture",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Wide opening that yields shallow depth of field and pronounced bokeh.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--full-body-shot-wide-shot",
+      "index": 23,
+      "descriptor": "Full-Body Shot (Wide Shot)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Captures the entire subject from head to toe positioned within their environment.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--handheld-gimbal-camera",
+      "index": 24,
+      "descriptor": "handheld gimbal camera",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Mobile stabilized camera that weaves around the subject, adding dynamic perspective.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--headshot-close-up",
+      "index": 25,
+      "descriptor": "Headshot / Close-Up",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Framing focused tightly on the subject's head and neck to emphasize facial expression.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--high-angle-shot",
+      "index": 26,
+      "descriptor": "High-Angle Shot",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Camera positioned above eye level looking down, creating vulnerability or an overview.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--hype-williams-fisheye-music-video-aesthetic",
+      "index": 27,
+      "descriptor": "Hype Williams Fisheye Music Video Aesthetic",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Extreme curved fisheye framing, high-gloss metallic puffer jackets, wind tunnel movement, and saturated chromatic lighting.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--low-angle-shot",
+      "index": 28,
+      "descriptor": "Low-Angle Shot",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Camera positioned below eye level looking up, making the subject appear powerful or imposing.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--macro-photography",
+      "index": 29,
+      "descriptor": "Macro Photography",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Extreme high-magnification optical capture revealing microscopic textures.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--medium-full-shot-knee-shot",
+      "index": 30,
+      "descriptor": "Medium Full Shot (Knee Shot)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Framing from just above or below the knees up, highlighting full outfit and posture.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--medium-shot-waist-shot",
+      "index": 31,
+      "descriptor": "Medium Shot (Waist Shot)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Framing from the waist up, capturing gesture, body language, and immediate surroundings.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--over-the-shoulder-ots",
+      "index": 32,
+      "descriptor": "Over-the-Shoulder (OTS)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Viewpoint looking past the back or shoulder of one figure toward the focal subject.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--panning-shot",
+      "index": 33,
+      "descriptor": "Panning Shot",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Horizontal camera rotation across a scene from a fixed pivot point.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--point-of-view-pov",
+      "index": 34,
+      "descriptor": "Point-of-View (POV)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "First-person camera perspective simulating directly what a character sees.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--single-shot",
+      "index": 35,
+      "descriptor": "single-shot",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "One continuous take with no cuts, preserving real-time action.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--tilt-shift-miniature-effect",
+      "index": 36,
+      "descriptor": "Tilt-Shift (Miniature Effect)",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Selective shallow focus plane causing full-scale subjects to appear like miniature models.",
+      "isCustom": false
+    },
+    {
+      "id": "camera-technique--worms-eye-view",
+      "index": 37,
+      "descriptor": "Worm's-Eye View",
+      "categoryId": "camera-technique",
+      "category": "Camera / Technique",
+      "definition": "Ground-level perspective looking steeply upward from floor level.",
+      "isCustom": false
+    },
+    {
+      "id": "color-palette--bold-colors",
+      "index": 38,
+      "descriptor": "bold colors",
+      "categoryId": "color-palette",
+      "category": "Color Palette",
+      "definition": "Intensely saturated hues that dominate the visual field.",
+      "isCustom": false
+    },
+    {
+      "id": "color-palette--colorful",
+      "index": 39,
+      "descriptor": "colorful",
+      "categoryId": "color-palette",
+      "category": "Color Palette",
+      "definition": "Saturated, multi-hued visual treatment beyond a single dominant hue.",
+      "isCustom": false
+    },
+    {
+      "id": "color-palette--muted-colour-palette",
+      "index": 40,
+      "descriptor": "muted colour palette",
+      "categoryId": "color-palette",
+      "category": "Color Palette",
+      "definition": "Low-saturation, subdued hues that give a restrained visual tone.",
+      "isCustom": false
+    },
+    {
+      "id": "color-palette--natural-warm-palette",
+      "index": 41,
+      "descriptor": "Natural Warm Palette",
+      "categoryId": "color-palette",
+      "category": "Color Palette",
+      "definition": "Warm yellows, deep amber sands, sunset oranges, contrasting with turquoise water and leafy greens.",
+      "isCustom": false
+    },
+    {
+      "id": "color-palette--yellow-primary-color",
+      "index": 42,
+      "descriptor": "yellow (primary color)",
+      "categoryId": "color-palette",
+      "category": "Color Palette",
+      "definition": "Dominant bright-yellow hue that defines the object’s identity.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--90s-nyc-taxi",
+      "index": 43,
+      "descriptor": "90s NYC taxi",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Interior of a New York City cab from the 1990s, evoking that period’s design.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--alpine-glacier-ridge",
+      "index": 44,
+      "descriptor": "Alpine Glacier Ridge",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Crisp, snow-blanketed mountain peaks with jagged ice cliffs and pale blue atmospheric haze.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--bioluminescent-jungle-lagoon",
+      "index": 45,
+      "descriptor": "Bioluminescent Jungle Lagoon",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Dark tropical foliage bordering still water glowing with ambient blue-green bioluminescent plants and spores.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--brutalist-concrete-plaza",
+      "index": 46,
+      "descriptor": "Brutalist Concrete Plaza",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Monolithic geometric concrete terraces, stark sharp shadows, and minimalist civic architecture.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--cosmic-celestial-void",
+      "index": 47,
+      "descriptor": "Cosmic Celestial Void",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Deep space backdrop peppered with distant star clusters, glowing gaseous nebulae, and subtle starlight.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--cyberpunk-rooftop-helipad",
+      "index": 48,
+      "descriptor": "Cyberpunk Rooftop Helipad",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Wet rain-slicked skyscraper landing pad overlooking an endless neon-lit mega-city smogline.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--dusty-antique-curiosity-shop",
+      "index": 49,
+      "descriptor": "Dusty Antique Curiosity Shop",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Cluttered floor-to-ceiling wooden shelves packed with brass clocks, leather books, and warm tungsten lamps.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--dystopian-scrapyard-wasteland",
+      "index": 50,
+      "descriptor": "Dystopian Scrapyard Wasteland",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Rusting mountains of retro-futuristic machinery, twisted metal girders, and toxic amber haze.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--enchanted-faerie-grove",
+      "index": 51,
+      "descriptor": "Enchanted Faerie Grove",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Ancient twisty hollow trees illuminated by giant bioluminescent mushrooms and drifting golden spore motes.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--flat-electric-blue-stage",
+      "index": 52,
+      "descriptor": "flat electric-blue stage",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Minimalist, glossy platform colored electric-blue, providing a contrasting backdrop.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--flat-neon-violet-backdrop",
+      "index": 53,
+      "descriptor": "flat neon-violet backdrop",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Minimalist background painted a vivid neon violet, providing contrast.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--floating-sky-islands-cloud-sea",
+      "index": 54,
+      "descriptor": "Floating Sky Islands & Cloud Sea",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Levitating moss-draped rock formations connected by rope bridges adrift above an endless sea of clouds.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--foggy-scottish-highlands-moor",
+      "index": 55,
+      "descriptor": "Foggy Scottish Highlands Moor",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Expansive rolling hills blanketed in purple heather and peat bogs under a moody, brooding overcast sky.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--granular-beach-sand",
+      "index": 56,
+      "descriptor": "Granular Beach Sand",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Coarse, uneven sand textured with footsteps, natural dimples, shadows, and scattered shells.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--industrial-loft-raw-brick-studio",
+      "index": 57,
+      "descriptor": "Industrial Loft / Raw Brick Studio",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Spacious open interior with exposed ductwork, distressed brick walls, and floor-to-ceiling multi-pane factory windows.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--infinity-cyclorama-studio-white-void",
+      "index": 58,
+      "descriptor": "Infinity Cyclorama Studio (White Void)",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Seamless curved studio background creating an endless, shadow-free solid white or monochrome horizon.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--japanese-tatami-tea-room",
+      "index": 59,
+      "descriptor": "Japanese Tatami Tea Room",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Serene interior with woven straw mats, sliding shoji paper screens, and a framed view of a tranquil zen moss garden.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--mediterranean-cliffside-village",
+      "index": 60,
+      "descriptor": "Mediterranean Cliffside Village",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Sun-bleached whitewashed stucco houses and terracotta tile roofs tumbling down dramatic sea cliffs toward turquoise water.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--misty-redwood-forest-canopy",
+      "index": 61,
+      "descriptor": "Misty Redwood Forest Canopy",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Towering ancient mossy tree trunks with volumetric sunbeams filtering through dense morning fog.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--moody-pastel-fog-chamber",
+      "index": 62,
+      "descriptor": "Moody Pastel Fog Chamber",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Atmospheric, dreamlike room submerged in dense lavender and peach haze with soft diffused ground lighting.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--moody-velvet-speakeasy",
+      "index": 63,
+      "descriptor": "Moody Velvet Speakeasy",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Low-lit underground lounge with tufted emerald-velvet booths, polished mahogany bar, and smoky cocktail glassware.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--nyc-brownstone-stoop",
+      "index": 64,
+      "descriptor": "NYC Brownstone Stoop",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Classic brick apartment entrance with iron railings, cast-shadow fire escapes, and sidewalk chatter.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--orbital-space-station-observation-deck",
+      "index": 65,
+      "descriptor": "Orbital Space Station Observation Deck",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Panoramic curved glass viewport overlooking the glowing curved horizon of Earth and stars.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--overgrown-botanical-solarium",
+      "index": 66,
+      "descriptor": "Overgrown Botanical Solarium",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Domed Victorian wrought-iron greenhouse overflowing with ferns, weeping vines, and cracked glass panes.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--rainy-neon-alleyway",
+      "index": 67,
+      "descriptor": "Rainy Neon Alleyway",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Wet asphalt city alley reflecting saturated pink/cyan neon signs with steam rising from sewer grates.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--retro-1950s-chrome-diner",
+      "index": 68,
+      "descriptor": "Retro 1950s Chrome Diner",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Checkered tile floors, red vinyl counter stools, polished chrome trim, and exterior neon glow through glass windows.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--subterranean-cyber-bunker",
+      "index": 69,
+      "descriptor": "Subterranean Cyber Bunker",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Reinforced blast-door vault glowing with server rack indicator lights, cable bundles, and concrete pillars.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--sun-baked-desert-sand-dunes",
+      "index": 70,
+      "descriptor": "Sun-Baked Desert Sand Dunes",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Rolling wind-swept golden crests with sharp shadow ridges under a vast, unclouded azure sky.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--sunken-coral-reef-temple-ruins",
+      "index": 71,
+      "descriptor": "Sunken Coral Reef Temple Ruins",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Submerged classical stone columns and crumbling statues overgrown with glowing corals and schooling fish.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--sunken-mid-century-living-room",
+      "index": 72,
+      "descriptor": "Sunken Mid-Century Living Room",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "1960s conversational pit sofa, geometric walnut partition walls, shag rug, and a stone corner fireplace.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--sunlit-attic-artist-atelier",
+      "index": 73,
+      "descriptor": "Sunlit Attic Artist Atelier",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Slanted wooden loft with oversized glass skylights, paint-splattered floorboards, canvases, and easel silhouettes.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--underground-subway-platform",
+      "index": 74,
+      "descriptor": "Underground Subway Platform",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Grimy tiled transit station illuminated by buzzing fluorescent tubes with steel pillars and tracks.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--venetian-canal-at-twilight",
+      "index": 75,
+      "descriptor": "Venetian Canal at Twilight",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Narrow stone waterway bordered by historic peeling plaster palazzos with glowing lantern reflections on dark water.",
+      "isCustom": false
+    },
+    {
+      "id": "environment--volcanic-obsidian-caldera",
+      "index": 76,
+      "descriptor": "Volcanic Obsidian Caldera",
+      "categoryId": "environment",
+      "category": "Environment",
+      "definition": "Jagged black glass rock plains cracked with glowing orange magma fissures and plumes of sulfurous steam.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--ambient-city-glow",
+      "index": 77,
+      "descriptor": "ambient city glow",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Faint, diffused illumination from distant street lights seeping through the windows.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--directional-backlighting",
+      "index": 78,
+      "descriptor": "Directional Backlighting",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Sun filtering through palm fronds to catch edges of the lemon’s peel and highlight the tree’s rough texture.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--golden-hour-sunset",
+      "index": 79,
+      "descriptor": "Golden Hour Sunset",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Natural, warm, early-evening sunlight throwing orange, pink, and gold light over the scene.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--led-mouth-spitting-pixel-notes",
+      "index": 80,
+      "descriptor": "LED mouth spitting pixel notes",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Small light bursts (pixel-shaped) emit from the mouth, visualizing sound.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--low-key-lighting",
+      "index": 81,
+      "descriptor": "low-key lighting",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Predominantly dark scene illuminated only by minimal practical sources.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--mirrored-highlights",
+      "index": 82,
+      "descriptor": "mirrored highlights",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Specular reflections that bounce bright spots across surfaces.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--neon-glow",
+      "index": 83,
+      "descriptor": "neon glow",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Soft, continuous illumination that enhances the neon-violet backdrop.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--night-timid-light",
+      "index": 84,
+      "descriptor": "night-timid light",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Very faint illumination coming from the night outside, barely lighting the interior.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--rgb-soles-stomp-the-air",
+      "index": 85,
+      "descriptor": "RGB soles stomp the air",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Light-filled foot-like tips flash with each “step” motion.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--sneaker-sole-light-trails",
+      "index": 86,
+      "descriptor": "sneaker sole light trails",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Streaks of RGB light left behind as the controller “stomps” through air.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--strobe-lighting",
+      "index": 87,
+      "descriptor": "strobe lighting",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Rapid, intermittent flashes that accentuate motion and give a club-like ambience.",
+      "isCustom": false
+    },
+    {
+      "id": "lighting--strobing-led-wheels",
+      "index": 88,
+      "descriptor": "strobing LED wheels",
+      "categoryId": "lighting",
+      "category": "Lighting",
+      "definition": "Wheels equipped with flashing LEDs that pulse in sync with motion.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--chrome-tape-reels",
+      "index": 89,
+      "descriptor": "chrome tape reels",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Polished metallic spools that reflect light sharply.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--glossy",
+      "index": 90,
+      "descriptor": "glossy",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "High-sheen finish that reflects light like polished plastic.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--grainy-film-texture",
+      "index": 91,
+      "descriptor": "grainy film texture",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Subtle visual noise that mimics high-ISO or old-film aesthetics.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--grey-zebra-print-upholstery",
+      "index": 92,
+      "descriptor": "grey zebra-print upholstery",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Grey fabric covered with a zebra-like animal pattern.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--iridescent-chrome-finish",
+      "index": 93,
+      "descriptor": "iridescent chrome finish",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Surface that changes hue with angle, giving a rainbow-like sheen.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--iridescent-teal-to-violet-chrome-shell",
+      "index": 94,
+      "descriptor": "iridescent teal-to-violet chrome shell",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Polished surface that shifts from teal to violet with viewing angle.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--mirrored-surface",
+      "index": 95,
+      "descriptor": "mirrored surface",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Highly reflective coating that produces crisp specular highlights.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--plastic-sheen",
+      "index": 96,
+      "descriptor": "plastic sheen",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Smooth, glossy finish characteristic of molded plastic toys.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--plastic-shine-finish",
+      "index": 97,
+      "descriptor": "plastic-shine finish",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Synthetic-plastic surface with a mirror-like gleam.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--rugged-waterproof-body",
+      "index": 98,
+      "descriptor": "rugged waterproof body",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Sturdy, sealed casing with a matte, weather-resistant finish.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--slightly-dirty-windows",
+      "index": 99,
+      "descriptor": "slightly dirty windows",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Glass with a thin film of grime, diffusing incoming light.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--wooden-slats",
+      "index": 100,
+      "descriptor": "wooden slats",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Thin vertical pieces of wood forming the back-seat surface.",
+      "isCustom": false
+    },
+    {
+      "id": "material-texture--worn-distressed-cloth",
+      "index": 101,
+      "descriptor": "worn / distressed cloth",
+      "categoryId": "material-texture",
+      "category": "Material / Texture",
+      "definition": "Fabric showing signs of heavy use—faded, frayed, and softened.",
+      "isCustom": false
+    },
+    {
+      "id": "mood-atmosphere--comedy-pop-surrealism-vibe",
+      "index": 102,
+      "descriptor": "comedy pop-surrealism vibe",
+      "categoryId": "mood-atmosphere",
+      "category": "Mood / Atmosphere",
+      "definition": "Light-hearted, absurdist tone blending pop-culture with surreal exaggeration.",
+      "isCustom": false
+    },
+    {
+      "id": "mood-atmosphere--lo-fi-beats-sp-404-aesthetic",
+      "index": 103,
+      "descriptor": "Lo-Fi Beats / SP-404 Aesthetic",
+      "categoryId": "mood-atmosphere",
+      "category": "Mood / Atmosphere",
+      "definition": "Intimate bedroom-producer vibe with cozy twilight desk lamps, warm analog tape hiss, glowing drum sampler pads, and vinyl dust.",
+      "isCustom": false
+    },
+    {
+      "id": "mood-atmosphere--retro-urban-vibe",
+      "index": 104,
+      "descriptor": "retro-urban vibe",
+      "categoryId": "mood-atmosphere",
+      "category": "Mood / Atmosphere",
+      "definition": "Nostalgic, gritty feeling that evokes 1990s New York street life.",
+      "isCustom": false
+    },
+    {
+      "id": "mood-atmosphere--wood-dust-everywhere",
+      "index": 105,
+      "descriptor": "wood-dust everywhere",
+      "categoryId": "mood-atmosphere",
+      "category": "Mood / Atmosphere",
+      "definition": "Fine particulate matter suspended in the air, creating a hazy ambience.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--bright-yellow-four-wheel-blades",
+      "index": 106,
+      "descriptor": "bright-yellow four-wheel blades",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Quad-wheel base painted vivid yellow, matching the overall color scheme.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--chainsaw",
+      "index": 107,
+      "descriptor": "chainsaw",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Large power-saw held by the carpenter, adding kinetic tension.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--chunky-inline-skates",
+      "index": 108,
+      "descriptor": "chunky inline skates",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Thick-bodied roller-skate wheels that give a bulky, toy-like feel.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--d-pad-pulsing-led-mouth",
+      "index": 109,
+      "descriptor": "D-pad pulsing LED mouth",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Directional pad becomes a glowing mouth that flashes in time with music.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--detailed-lemonade-glass",
+      "index": 110,
+      "descriptor": "Detailed Lemonade Glass",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Transparent glassware with ice, lemon wheels, mint sprig, a striped straw, and condensation.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--flashing-raised-sports-lettering",
+      "index": 111,
+      "descriptor": "flashing raised “SPORTS” lettering",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "3-D embossed text that glows intermittently, reinforcing the sport motif.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--flexible-trigger-arms-windmill",
+      "index": 112,
+      "descriptor": "flexible trigger arms windmill",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Trigger-side extensions rotate like wind-mill blades, adding kinetic flair.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--foam-headphones-oversized-ear-goggles",
+      "index": 113,
+      "descriptor": "foam headphones (oversized ear goggles)",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Large, cushioned audio devices that double as comic-style goggles.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--iced-out-diamond-bling-grillz",
+      "index": 114,
+      "descriptor": "Iced-Out Diamond Bling & Grillz",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Micro-pave diamond-encrusted teeth grillz, heavy medallion chains, and platinum jewelry casting brilliant specular starbursts.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--matte-dark-sunglasses",
+      "index": 115,
+      "descriptor": "Matte Dark Sunglasses",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Oversized, opaque black wayfarer-style eyewear with subtle, polarized dark reflections.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--pixelated-sound-visualizer",
+      "index": 116,
+      "descriptor": "pixelated sound visualizer",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Small, blocky light patterns that appear to “play” the beatboxing audio.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--retractable-belt-clip-arms",
+      "index": 117,
+      "descriptor": "retractable belt-clip arms",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Extendable arm attachments that latch onto a belt, suggesting portability.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--sneaker-nub-rgb-soles",
+      "index": 118,
+      "descriptor": "sneaker-nub RGB soles",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Handles end in tiny sneaker tips that emit programmable RGB light.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--stubby-tape-spool-legs",
+      "index": 119,
+      "descriptor": "stubby tape-spool legs",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Short, spool-shaped limbs that support the device’s stance.",
+      "isCustom": false
+    },
+    {
+      "id": "prop-accessory--xyab-buttons-swell-into-googly-eyes",
+      "index": 120,
+      "descriptor": "XYAB buttons swell into googly eyes",
+      "categoryId": "prop-accessory",
+      "category": "Prop / Accessory",
+      "definition": "Button caps bulge outward and transform into cartoonish eyes.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--80s",
+      "index": 121,
+      "descriptor": "‘80s",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Visual cues (color, typography, tech) reminiscent of 1980s pop-culture aesthetics.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--90s-saturday-morning-cartoon-influence",
+      "index": 122,
+      "descriptor": "‘90s Saturday Morning Cartoon Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Chunky dynamic linework, hyper-saturated primary colors, and kinetic slapstick energy typical of retro TV animation.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--aardman-claymation-influence",
+      "index": 123,
+      "descriptor": "Aardman Claymation Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Whimsical plasticine modeling with visible artisan thumbprints, wide expressive grins, and eccentric character charm.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--alphonse-mucha-art-nouveau-influence",
+      "index": 124,
+      "descriptor": "Alphonse Mucha (Art Nouveau) Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Elegant theatrical portraits framed by flowing botanical halos, pastel drapery, and sinuous filigree borders.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--b-boy-breakdance-street-culture",
+      "index": 125,
+      "descriptor": "B-Boy / Breakdance Street Culture",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Raw urban street aesthetic centered on cardboard battle linoleum, boomboxes, Kangol bucket hats, and fat-laced suede sneakers.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--boombox-ghetto-blaster-nostalgia",
+      "index": 126,
+      "descriptor": "Boombox / Ghetto Blaster Nostalgia",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Iconic oversized dual-cassette portable radio with heavy chrome grilles, analog VU meters, and street corner presence.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--comedy-cartoon-influence",
+      "index": 127,
+      "descriptor": "comedy-cartoon influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Visual humor and exaggerated anatomy typical of animated sitcoms.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--dapper-dan-couture-influence",
+      "index": 128,
+      "descriptor": "Dapper Dan Couture Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Harlem luxury streetwear aesthetic featuring repurposed monogram leather, oversized bombers, and thick gold rope chains.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--edward-gorey-gothic-crosshatch-influence",
+      "index": 129,
+      "descriptor": "Edward Gorey (Gothic Crosshatch) Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Intricate, dark pen-and-ink crosshatching conveying macabre, Victorian gothic mystery and dry humor.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--h-r-giger-biomechanical-influence",
+      "index": 130,
+      "descriptor": "H.R. Giger (Biomechanical) Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Eerie fusion of human anatomy, ribbed industrial piping, skeletal conduits, and dark monochrome surrealism.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--haute-couture-vogue-editorial-influence",
+      "index": 131,
+      "descriptor": "Haute Couture / Vogue Editorial Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Avant-garde high-fashion styling, statuesque dramatic poses, architectural garment silhouettes, and stark studio lighting.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--laika-stop-motion-influence",
+      "index": 132,
+      "descriptor": "Laika Stop-Motion Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Hand-crafted puppet armature aesthetic featuring tactile felt, silicone skins, and subtle replacement-face seams.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--lowrider-hydraulic-culture",
+      "index": 133,
+      "descriptor": "Lowrider Hydraulic Culture",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Cruising scene featuring multi-layered candy-flake paint, polished wire-spoke wheels, hydraulic bouncing stance, and palm tree horizons.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--mecha-gunpla-design-influence",
+      "index": 134,
+      "descriptor": "Mecha / Gunpla Design Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Intricate layered armor plating, exposed hydraulic pistons, warning caution stencils, and angular robotic silhouette design.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--moebius-ligne-claire-influence",
+      "index": 135,
+      "descriptor": "Moebius (Ligne Claire) Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Precise, unvarying contour lines, vast surreal desert horizons, pastel sci-fi palettes, and metaphysical whimsy.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--norman-rockwell-americana-influence",
+      "index": 136,
+      "descriptor": "Norman Rockwell (Americana) Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Storytelling-rich painterly realism capturing poignant, highly expressive slices of everyday domestic life.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--pixar-3d-influence",
+      "index": 137,
+      "descriptor": "Pixar 3D Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Polished character charm, tactile subsurface light scattering on skin, and expressive squish-and-stretch forms.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--studio-ghibli-influence",
+      "index": 138,
+      "descriptor": "Studio Ghibli Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Lush hand-painted gouache backgrounds, nostalgic pastoral serenity, and whimsical atmospheric warmth.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--tarot-esoteric-mysticism-influence",
+      "index": 139,
+      "descriptor": "Tarot / Esoteric Mysticism Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Symmetrical sacred geometry, celestial iconography (suns, crescents, all-seeing eyes), and symbolic allegorical composition.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--turntablism-vinyl-crate-digging",
+      "index": 140,
+      "descriptor": "Turntablism / Vinyl Crate-Digging",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Vintage DJ booth setup featuring twin direct-drive turntables, slipmats, vinyl record dust jackets, and stacked milk crates.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--vintage-botanical-field-plate-influence",
+      "index": 141,
+      "descriptor": "Vintage Botanical Field-Plate Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Antique scientific naturalist illustrations with fine stippled ink linework, muted specimen washes, and taxonomy callouts.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--vintage-pulp-sci-fi-cover-influence",
+      "index": 142,
+      "descriptor": "Vintage Pulp Sci-Fi Cover Influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Sensationalist 1950s airbrushed magazine art featuring bubble helmets, rayguns, dramatic gouache lighting, and bold poses.",
+      "isCustom": false
+    },
+    {
+      "id": "reference-inspiration--vinyl-art-toy-influence",
+      "index": 143,
+      "descriptor": "vinyl-art-toy influence",
+      "categoryId": "reference-inspiration",
+      "category": "Reference / Inspiration",
+      "definition": "Aesthetic drawn from limited-edition vinyl collectibles.",
+      "isCustom": false
+    },
+    {
+      "id": "rendering-technical--full-frame-camera",
+      "index": 144,
+      "descriptor": "full-frame camera",
+      "categoryId": "rendering-technical",
+      "category": "Rendering / Technical",
+      "definition": "Large-sensor DSLR/mirrorless body that captures high-resolution detail.",
+      "isCustom": false
+    },
+    {
+      "id": "rendering-technical--high-resolution-render",
+      "index": 145,
+      "descriptor": "high-resolution render",
+      "categoryId": "rendering-technical",
+      "category": "Rendering / Technical",
+      "definition": "Output generated at a large pixel count for crisp detail.",
+      "isCustom": false
+    },
+    {
+      "id": "rendering-technical--sharp-image",
+      "index": 146,
+      "descriptor": "sharp image",
+      "categoryId": "rendering-technical",
+      "category": "Rendering / Technical",
+      "definition": "High-frequency detail retained across the frame; no softness or blur.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--3-d-cartoon",
+      "index": 147,
+      "descriptor": "3-D cartoon",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Volumetric, cell-shaded rendering that mimics classic animated cartoons.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--3d-animated-illustration",
+      "index": 148,
+      "descriptor": "3D Animated Illustration",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "A CGI-quality rendered style with volumetric, tangible, and cinematic cartoon proportions.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--afrofuturism",
+      "index": 149,
+      "descriptor": "Afrofuturism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Visionary fusion of African diaspora culture, ancestral mythology, cosmic technology, and vibrant textiles.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--anime-manga",
+      "index": 150,
+      "descriptor": "Anime / Manga",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Expressive Japanese visual language with dynamic action linework, detailed hair, and large emotive eyes.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--art-deco",
+      "index": 151,
+      "descriptor": "Art Deco",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Sleek geometric symmetry, lavish zigzags, sunburst motifs, and polished metallic luxury of the 1920s–30s.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--art-nouveau",
+      "index": 152,
+      "descriptor": "Art Nouveau",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Organic, flowing sinuous lines, botanical arabesques, and decorative whiplash curves.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--baroque-chiaroscuro",
+      "index": 153,
+      "descriptor": "Baroque (Chiaroscuro)",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Dramatic, high-contrast illumination with deep velvety shadows and emotional, theatrical compositions.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--biopunk",
+      "index": 154,
+      "descriptor": "Biopunk",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Organic, biological science fiction showcasing bioluminescent organisms, synthetic DNA, and living technology.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--cel-shaded",
+      "index": 155,
+      "descriptor": "Cel-Shaded",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Crisp inked outlines paired with distinct, unblended flat blocks of color and shadow.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--chibi-low-poly",
+      "index": 156,
+      "descriptor": "Chibi / Low-Poly",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Cute, pocket-sized characters with oversized heads and simplified geometric body proportions.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--chicano-fine-line-lowrider-airbrush",
+      "index": 157,
+      "descriptor": "Chicano Fine-Line / Lowrider Airbrush",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Monochromatic fine-line black-and-grey shading, airbrushed velvet textures, gothic script lettering, and bandana accents.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--claymation-plasticine",
+      "index": 158,
+      "descriptor": "Claymation (Plasticine)",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Tactile stop-motion aesthetic featuring visible fingerprint textures, pliable clay, and studio lighting.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--constructivism",
+      "index": 159,
+      "descriptor": "Constructivism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Stark geometric angles, dynamic diagonals, bold typography, and industrial red/black graphic energy.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--cottagecore",
+      "index": 160,
+      "descriptor": "Cottagecore",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Cozy, nostalgic pastoral aesthetic centered on rural tranquility, wildflower meadows, and hand-crafted warmth.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--cubism",
+      "index": 161,
+      "descriptor": "Cubism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Deconstructed geometric subjects presented simultaneously from multiple viewpoints and planes.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--cyber-streetwear-dark-techwear",
+      "index": 162,
+      "descriptor": "Cyber-Streetwear / Dark Techwear",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Tactical urban look dominated by matte-black utility chest rigs, modular straps, cargo pockets, balaclavas, and 3M reflective hits.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--cyberpunk",
+      "index": 163,
+      "descriptor": "Cyberpunk",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "High-tech, dystopian aesthetic dominated by neon glow, rainy dark cityscapes, and cybernetic tech.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--dark-fantasy-gothic",
+      "index": 164,
+      "descriptor": "Dark Fantasy / Gothic",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Somber, atmospheric medievalism characterized by ornate cathedral spires, dark magic, and weathered stone.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--dieselpunk",
+      "index": 165,
+      "descriptor": "Dieselpunk",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Interwar 1920s–1950s aesthetic driven by heavy industrial machinery, art deco streamlining, and rugged chrome.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--dreamcore-weirdcore",
+      "index": 166,
+      "descriptor": "Dreamcore / Weirdcore",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Surreal, nostalgic, low-fidelity imagery exploring uncanny liminal spaces and childhood memories.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--exaggerated",
+      "index": 167,
+      "descriptor": "exaggerated",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Over-scaled or amplified forms that heighten comic effect.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--exaggerated-proportions",
+      "index": 168,
+      "descriptor": "exaggerated proportions",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Deliberately oversized or undersized elements that amplify the cartoonish feel.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--expressionism",
+      "index": 169,
+      "descriptor": "Expressionism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Distorted forms and intensely exaggerated colors conveying raw subjective emotion over realism.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--fauvism",
+      "index": 170,
+      "descriptor": "Fauvism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Bold, non-naturalistic, fiercely saturated color fields applied with spontaneous, painterly brushstrokes.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--film-noir",
+      "index": 171,
+      "descriptor": "Film Noir",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Moody black-and-white cinematic style with venetian blind shadows, stark silhouettes, and smoky haze.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--g-funk-cali-sunset-streetwear",
+      "index": 172,
+      "descriptor": "G-Funk / Cali Sunset Streetwear",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "West Coast look featuring buttoned-top oversized plaid flannels, creased khaki workwear chinos, dark shades, and clean canvas sneakers.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--glitch-art",
+      "index": 173,
+      "descriptor": "Glitch Art",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Intentional digital artifacting, scanline displacement, RGB split color bleeding, and fragmented pixel arrays.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--graffiti-cheat-code-stickers",
+      "index": 174,
+      "descriptor": "graffiti cheat-code stickers",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Hand-drawn, street-art style decals mimicking game cheat codes.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--graffiti-sticker-aesthetic",
+      "index": 175,
+      "descriptor": "graffiti-sticker aesthetic",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Rough, hand-sprayed lettering and icons that evoke street-art culture.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--grimdark",
+      "index": 176,
+      "descriptor": "Grimdark",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Gritty, bleak, distressed visual tone saturated with heavy grime, battle scarring, rust, and brutalist architecture.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--highly-stylized",
+      "index": 177,
+      "descriptor": "highly stylized",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Deliberately exaggerated visual language that departs from realism for impact.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--impressionism",
+      "index": 178,
+      "descriptor": "Impressionism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Visible, textured brushstrokes capturing fleeting atmospheric light and spontaneous natural movement.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--isometric-vector",
+      "index": 179,
+      "descriptor": "Isometric Vector",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Clean, technical illustration projected on a 30-degree isometric grid without perspective vanishing points.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--liminal-space",
+      "index": 180,
+      "descriptor": "Liminal Space",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Eerie, uninhabited architectural transition spaces (hallways, empty malls, tiled pools) evoking quiet surrealism.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--low-poly",
+      "index": 181,
+      "descriptor": "Low-Poly",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Faceted, un-smoothed polygonal meshes creating a stylized, retro 3D geometric aesthetic.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--minimalism",
+      "index": 182,
+      "descriptor": "Minimalism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Stripped-down simplicity utilizing pure geometric shapes, clean lines, and generous negative space.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--papercraft-cutout",
+      "index": 183,
+      "descriptor": "Papercraft / Cutout",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Layered physical paper silhouettes casting realistic drop shadows with folded cardstock textures.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--pen-pixel-album-cover-aesthetic",
+      "index": 184,
+      "descriptor": "Pen & Pixel Album Cover Aesthetic",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Maximalist Southern hip-hop album cover look with 3D extruded chrome typography, diamond borders, cash piles, and luxury cars.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--photorealistic",
+      "index": 185,
+      "descriptor": "Photorealistic",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Rendered with precise optical accuracy and lighting physics indistinguishable from a camera photograph.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--pixel-art-16-bit-retro",
+      "index": 186,
+      "descriptor": "Pixel Art (16-Bit / Retro)",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Grid-based digital art evoking classic 1990s arcade and console video game graphics.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--psychedelic-60s-counterculture",
+      "index": 187,
+      "descriptor": "Psychedelic (60s Counterculture)",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Swirling kaleidoscopic patterns, optical distortion, vibrant neon gradients, and fluid warping forms.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--renaissance",
+      "index": 188,
+      "descriptor": "Renaissance",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Harmonious classical composition, anatomical proportion, naturalistic lighting, and sfumato blending.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--rococo",
+      "index": 189,
+      "descriptor": "Rococo",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Elaborate, ornate pastel aesthetics featuring playful romantic asymmetry, gilded scrolls, and frills.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--solarpunk",
+      "index": 190,
+      "descriptor": "Solarpunk",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Optimistic eco-futurism blending clean solar technology, art nouveau curves, and lush vertical gardens.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--stained-glass",
+      "index": 191,
+      "descriptor": "Stained Glass",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Translucent colored glass segments partitioned by thick lead cames, glowing with backlit illumination.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--steampunk",
+      "index": 192,
+      "descriptor": "Steampunk",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Victorian-era retro-futurism powered by steam, brass clockwork gears, leather, and copper piping.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--subway-wildstyle-graffiti-aesthetic",
+      "index": 193,
+      "descriptor": "Subway Wildstyle Graffiti Aesthetic",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Intricate interlocking aerosol lettering featuring sharp directional arrows, 3D extruded shadows, spray drip, and vibrant fills.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--surrealism",
+      "index": 194,
+      "descriptor": "Surrealism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Dreamlike, illogical scenes featuring bizarre juxtapositions of everyday objects defying physics.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--synthwave-vaporwave",
+      "index": 195,
+      "descriptor": "Synthwave / Vaporwave",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "1980s nostalgia featuring wireframe grids, chrome horizons, palm trees, and magenta/cyan neon glows.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--toy-like",
+      "index": 196,
+      "descriptor": "toy-like",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Design reminiscent of collectible play-things, with exaggerated proportions and simplified forms.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--ukiyo-e-woodblock-print",
+      "index": 197,
+      "descriptor": "Ukiyo-e (Woodblock Print)",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Traditional Japanese woodblock print styling with flat perspectives, clean outlines, and natural motifs.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--vacation-themed-anthropomorphism",
+      "index": 198,
+      "descriptor": "Vacation-Themed Anthropomorphism",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "A relaxed, humanized fruit-character design centered on tropical leisure and \"island time.\"",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--vintage-comic-book-halftone",
+      "index": 199,
+      "descriptor": "Vintage Comic Book / Halftone",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Golden-age print aesthetic featuring heavy ink crosshatching, bold pulp panels, and Ben-Day dots.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--voxel-art",
+      "index": 200,
+      "descriptor": "Voxel Art",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "3D cubic volumetric pixel models reminiscent of classic voxel video games and isometric dioramas.",
+      "isCustom": false
+    },
+    {
+      "id": "style-genre--y2k-aesthetic",
+      "index": 201,
+      "descriptor": "Y2K Aesthetic",
+      "categoryId": "style-genre",
+      "category": "Style / Genre",
+      "definition": "Late 1990s/early 2000s tech-optimism featuring inflatable bubble furniture, translucent plastics, and metallic chrome.",
+      "isCustom": false
+    },
+    {
+      "id": "subject-object--carpenter",
+      "index": 202,
+      "descriptor": "carpenter",
+      "categoryId": "subject-object",
+      "category": "Subject / Object",
+      "definition": "Human figure identified by trade, central to the scene’s narrative.",
+      "isCustom": false
+    },
+    {
+      "id": "subject-object--game-controller",
+      "index": 203,
+      "descriptor": "game controller",
+      "categoryId": "subject-object",
+      "category": "Subject / Object",
+      "definition": "Retro-futuristic handheld gaming device that is the visual focus.",
+      "isCustom": false
+    },
+    {
+      "id": "subject-object--organic-stick-limbs",
+      "index": 204,
+      "descriptor": "Organic Stick Limbs",
+      "categoryId": "subject-object",
+      "category": "Subject / Object",
+      "definition": "Slender, woody, twig-like appendages resembling flexible, dark brown plant material.",
+      "isCustom": false
+    },
+    {
+      "id": "subject-object--sports-cassette-player",
+      "index": 205,
+      "descriptor": "sports cassette player",
+      "categoryId": "subject-object",
+      "category": "Subject / Object",
+      "definition": "Retro portable music device with a sporty silhouette.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--bioluminescent-flesh",
+      "index": 206,
+      "descriptor": "Bioluminescent Flesh",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Translucent, living dermis with an internal organic glow and soft subsurface scattering.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--brushed-aluminum",
+      "index": 207,
+      "descriptor": "Brushed Aluminum",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Fine parallel directional sanding lines producing soft, elongated specular light streaks.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--carbon-fiber-weave",
+      "index": 208,
+      "descriptor": "Carbon Fiber Weave",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Distinct crisscross checkerboard twill pattern with a glossy, depth-enhancing clear resin coat.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--cast-iron",
+      "index": 209,
+      "descriptor": "Cast Iron",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Heavy, dark matte-black metal with a rough, sandy casting texture and zero surface sheen.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--chipped-tree-bark",
+      "index": 210,
+      "descriptor": "Chipped Tree Bark",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Deeply grooved, brittle, and moss-flecked natural wood surface with layered ridges.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--chunky-cable-knit-wool",
+      "index": 211,
+      "descriptor": "Chunky Cable-Knit Wool",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Thick, intertwining braided yarn loops with rich dimensional shadows and fuzzy micro-fibers.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--clear-acrylic-lucite",
+      "index": 212,
+      "descriptor": "Clear Acrylic (Lucite)",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Flawlessly transparent synthetic polymer with sharp, high-gloss edges and glass-like refraction.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--coarse-burlap-jute",
+      "index": 213,
+      "descriptor": "Coarse Burlap / Jute",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Rough, heavy-gauge woven plant twine with frayed fibers and open-weave gaps.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--corrugated-cardboard",
+      "index": 214,
+      "descriptor": "Corrugated Cardboard",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Kraft paper sandwiching a fluted, wavy interior core visible along trimmed cross-sections.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--cracked-glaze-kintsugi-craquelure",
+      "index": 215,
+      "descriptor": "Cracked Glaze (Kintsugi/Craquelure)",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Web of microscopic hairline fractures across ceramic enamel, accented with gold lacquer.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--crushed-velvet",
+      "index": 216,
+      "descriptor": "Crushed Velvet",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Plush fabric pressed in varied directions, creating contrasting lustrous and matte dark patches.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--crystalline-quartz",
+      "index": 217,
+      "descriptor": "Crystalline Quartz",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Sharp-edged, geometric facets refracting light internally with translucent mineral clarity.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--damascus-steel",
+      "index": 218,
+      "descriptor": "Damascus Steel",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Wavy, flowing water-like patterns of folded metal etched onto a polished blade.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--frosted-sea-glass",
+      "index": 219,
+      "descriptor": "Frosted Sea Glass",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Micro-etched, semi-opaque matte glass surface that softly diffuses passing light.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--galvanized-steel",
+      "index": 220,
+      "descriptor": "Galvanized Steel",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Spangled zinc-coated sheet metal featuring a crystalline, mottled geometric snowflake pattern.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--glazed-ceramic-tile",
+      "index": 221,
+      "descriptor": "Glazed Ceramic Tile",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Reflective, glass-enameled vitreous surface bordered by clean, straight grout lines.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--hammered-copper",
+      "index": 222,
+      "descriptor": "Hammered Copper",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Shallow, dimpled concave indentations reflecting warm, faceted light points.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--iridescent-beetle-chitin",
+      "index": 223,
+      "descriptor": "Iridescent Beetle Chitin",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Hard, armor-like insect exoskeleton that shifts emerald green to purple with viewing angle.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--knurled-rubber-grip",
+      "index": 224,
+      "descriptor": "Knurled Rubber Grip",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Molded rubber surface embossed with a diamond-crosshatch pattern for tactile grip.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--liquid-chrome-ripple",
+      "index": 225,
+      "descriptor": "Liquid Chrome Ripple",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Undulating, molten metallic fluid with flawless liquid reflections and viscous surface tension.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--matte-silicone-soft-touch",
+      "index": 226,
+      "descriptor": "Matte Silicone (Soft-Touch)",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Non-reflective, velvety synthetic surface that feels tactile, smooth, and slightly rubbery.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--pebbled-leather",
+      "index": 227,
+      "descriptor": "Pebbled Leather",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Supple animal hide treated with a raised, organic grain of small rounded bumps.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--perforated-metal-mesh",
+      "index": 228,
+      "descriptor": "Perforated Metal Mesh",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Grid of uniformly stamped circular holes revealing depth and shadows beneath.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--polished-brass",
+      "index": 229,
+      "descriptor": "Polished Brass",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Warm golden metallic surface polished to a clean specular reflection with faint polishing swirls.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--polished-hardwood-grain",
+      "index": 230,
+      "descriptor": "Polished Hardwood Grain",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Smooth, sealed timber surface with visible flowing growth rings and fine capillary pores.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--polished-marble-veining",
+      "index": 231,
+      "descriptor": "Polished Marble Veining",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Mirror-smooth stone surface spiderwebbed with intricate, organic mineral fissures.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--poured-raw-concrete",
+      "index": 232,
+      "descriptor": "Poured Raw Concrete",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Industrial grey masonry marked by small air pockets (bug holes) and wooden formwork seams.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--raw-denim-twill",
+      "index": 233,
+      "descriptor": "Raw Denim Twill",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Stiff diagonal 3x1 twill weave showcasing indigo warp threads over undyed white weft fibers.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--raw-plywood-edging",
+      "index": 234,
+      "descriptor": "Raw Plywood Edging",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Alternating layered veneers of light and dark pressed wood grain with exposed glue lines.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--reptilian-scales",
+      "index": 235,
+      "descriptor": "Reptilian Scales",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Overlapping, flexible keratin plates with subtle natural sheen and grid-like tessellation.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--ripstop-nylon",
+      "index": 236,
+      "descriptor": "Ripstop Nylon",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Lightweight synthetic technical fabric woven with a visible reinforcing grid of thick threads.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--rough-cobblestone",
+      "index": 237,
+      "descriptor": "Rough Cobblestone",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Rounded, tumbled river stones set into sandy mortar with uneven, bumpy top contours.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--rusted-iron-corroded-patina",
+      "index": 238,
+      "descriptor": "Rusted Iron / Corroded Patina",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Flaking, pitted oxide crust with rough chalky textures of reddish-brown and oxidized teal.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--segmented-bark",
+      "index": 239,
+      "descriptor": "Segmented Bark",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Coarse, heavily weathered, and horizontally ridged palm tree trunk with organic growth patterns.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--shaggy-fur-sherpa",
+      "index": 240,
+      "descriptor": "Shaggy Fur / Sherpa",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Dense, clumped, soft fibrous tufts with multi-directional organic volume.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--silky-satin-weave",
+      "index": 241,
+      "descriptor": "Silky Satin Weave",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Ultra-smooth, fluid textile with a high-gloss, liquid-like sheen and gentle draping folds.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--speckled-terrazzo",
+      "index": 242,
+      "descriptor": "Speckled Terrazzo",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Polished composite stone surface studded with multi-colored chips of marble, quartz, and glass.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--unglazed-terracotta",
+      "index": 243,
+      "descriptor": "Unglazed Terracotta",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Warm reddish-orange earthenware clay with a porous, dusty, slightly gritty matte feel.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--volumetric-citrus-texture",
+      "index": 244,
+      "descriptor": "Volumetric Citrus Texture",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Natural, unevenly dimpled, slightly waxy skin of a Meyer lemon with organic pore-like patterns.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--waffle-knit-thermal",
+      "index": 245,
+      "descriptor": "Waffle-Knit Thermal",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Recessed three-dimensional honeycomb grid structure creating soft shadow pockets.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--weathered-driftwood",
+      "index": 246,
+      "descriptor": "Weathered Driftwood",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Sun-bleached, desaturated wood with deep longitudinal cracks and a dry, chalky grain.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--weathered-red-brick",
+      "index": 247,
+      "descriptor": "Weathered Red Brick",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Gritty, porous clay bricks with chipped corners separated by recessed sandy mortar joints.",
+      "isCustom": false
+    },
+    {
+      "id": "texture--woven-cotton-canvas",
+      "index": 248,
+      "descriptor": "Woven Cotton Canvas",
+      "categoryId": "texture",
+      "category": "Texture",
+      "definition": "Heavyweight plain-weave textile with visible, uniform crisscrossing yarn texture.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--belted-trench-coat",
+      "index": 249,
+      "descriptor": "Belted Trench Coat",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Double-breasted waterproof cotton gabardine coat with storm flaps, epaulets, and a horn buckle belt.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--brushed-plaid-flannel-shacket",
+      "index": 250,
+      "descriptor": "Brushed Plaid Flannel Shacket",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Heavyweight flannel overshirt worn unbuttoned and layered, featuring chest flap pockets and rugged horn buttons.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--chunky-fisherman-cable-knit-turtleneck",
+      "index": 251,
+      "descriptor": "Chunky Fisherman Cable-Knit Turtleneck",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Thick cream wool sweater with dimensional honeycomb and rope knit patterns and a folded ribbed collar.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--classic-asymmetric-leather-biker-jacket",
+      "index": 252,
+      "descriptor": "Classic Asymmetric Leather Biker Jacket",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Heavy black cowhide motorcycle jacket featuring diagonal zipper, snapped lapels, and waist belt.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--distressed-vintage-denim-jacket",
+      "index": 253,
+      "descriptor": "Distressed Vintage Denim Jacket",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Faded indigo trucker jacket with brass hardware, frayed hems, and warm sherpa fleece lining.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--double-breasted-pinstripe-suit",
+      "index": 254,
+      "descriptor": "Double-Breasted Pinstripe Suit",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Tailored sharp-shouldered wool jacket with wide peak lapels, horn buttons, and matching pleated trousers.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--embroidered-silk-haori-kimono-coat",
+      "index": 255,
+      "descriptor": "Embroidered Silk Haori Kimono Coat",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Lightweight open-front outer robe with wide drape sleeves and gold-thread embroidered botanical motifs.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--engraved-steel-plate-cuirass",
+      "index": 256,
+      "descriptor": "Engraved Steel Plate Cuirass",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Articulated knight's breastplate and pauldrons adorned with etched ornamental filigree.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--fishtail-m-51-military-parka",
+      "index": 257,
+      "descriptor": "Fishtail M-51 Military Parka",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Oversized olive-drab military coat featuring a split drawstring fishtail back hem and wire-brimmed hood.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--flat-laced-canvas-sneakers",
+      "index": 258,
+      "descriptor": "Flat-Laced Canvas Sneakers",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Classic low-top canvas sneakers with distinct rubber soles, stitching, and contrasting blue laces.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--glossy-quilted-puffer-coat",
+      "index": 259,
+      "descriptor": "Glossy Quilted Puffer Coat",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Bulky, down-filled jacket featuring oversized horizontal baffles, high sheen nylon, and a stand-up funnel collar.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--goth-tiered-ruffle-petticoat-dress",
+      "index": 260,
+      "descriptor": "Goth Tiered Ruffle Petticoat Dress",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Dramatic layered black chiffon and lace gown with voluminous tiered skirts and puffed sleeves.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--heavy-wool-travelers-cowl-cloak",
+      "index": 261,
+      "descriptor": "Heavy Wool Traveler's Cowl Cloak",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Floor-length hooded mantle made of coarse spun wool fastened at the collar with a forged bronze clasp.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--heavyweight-boxy-hoodie",
+      "index": 262,
+      "descriptor": "Heavyweight Boxy Hoodie",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Drop-shoulder dense fleece pullover with a double-layered structured hood and kangaroo pocket.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--heavyweight-french-terry-sweatpants",
+      "index": 263,
+      "descriptor": "Heavyweight French Terry Sweatpants",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Dense, premium loopback cotton sweatpants featuring deep side pockets, a thick ribbed waistband, and elastic cuffs.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--high-pile-sherpa-fleece-zip-up",
+      "index": 264,
+      "descriptor": "High-Pile Sherpa Fleece Zip-Up",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Fluffy textured fleece jacket with contrasting technical nylon chest pocket panels and a warm stand-up collar.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--industrial-zip-front-boiler-suit",
+      "index": 265,
+      "descriptor": "Industrial Zip-Front Boiler Suit",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Rugged one-piece cotton-twill workwear coverall with brass zip closure and patch chest pockets.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--motocross-dirtbike-mesh-jersey",
+      "index": 266,
+      "descriptor": "Motocross / Dirtbike Mesh Jersey",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Long-sleeve breathable synthetic sports jersey with bold racing sponsor typography and ergonomic padded elbow panels.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--multi-pocket-parachute-cargo-pants",
+      "index": 267,
+      "descriptor": "Multi-Pocket Parachute Cargo Pants",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Ultra-baggy technical nylon trousers featuring oversized accordion bellows pockets and adjustable ankle bungee toggles.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--oversized-ma-1-bomber-jacket",
+      "index": 268,
+      "descriptor": "Oversized MA-1 Bomber Jacket",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Voluminous flight jacket featuring ribbed knit collar/cuffs, safety-orange satin lining, and an arm utility pocket.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--oversized-throwback-jersey-streetwear",
+      "index": 269,
+      "descriptor": "Oversized Throwback Jersey Streetwear",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Voluminous baggy retro athletic team jerseys, color-matched sweatbands, du-rags, and pristine white-on-white sneakers.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--retro-color-blocked-windbreaker",
+      "index": 270,
+      "descriptor": "Retro Color-Blocked Windbreaker",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Lightweight crinkled nylon tracksuit jacket featuring bold geometric 1990s color panels and zip collar.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--reversible-souvenir-jacket-sukajan",
+      "index": 271,
+      "descriptor": "Reversible Souvenir Jacket (Sukajan)",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Glossy two-tone satin bomber jacket heavily embroidered on the chest and back with traditional tiger or dragon motifs.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--shearling-aviator-jacket-b-3",
+      "index": 272,
+      "descriptor": "Shearling Aviator Jacket (B-3)",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Distressed brown leather flight jacket featuring an oversized plush sheepskin shearling collar and buckle throat latches.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--snap-front-coach-jacket",
+      "index": 273,
+      "descriptor": "Snap-Front Coach Jacket",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Lightweight waterproof nylon windbreaker with a classic fold-down point collar, snap buttons, and a drawstring waist hem.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--stacked-raw-selvedge-denim",
+      "index": 274,
+      "descriptor": "Stacked Raw Selvedge Denim",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Rigid, unwashed indigo jeans cut with an extra-long inseam creating crisp accordion stacks bunched above the footwear.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--tactical-modular-utility-vest",
+      "index": 275,
+      "descriptor": "Tactical Modular Utility Vest",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Cordura nylon chest rig with MOLLE webbing loops, quick-release buckles, and cargo pouches.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--technical-ripstop-anorak",
+      "index": 276,
+      "descriptor": "Technical Ripstop Anorak",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Weatherproof half-zip pullover jacket featuring a large center chest flap pocket, taped seams, and bungee cinch cords.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--tropical-print-trunks",
+      "index": 277,
+      "descriptor": "Tropical Print Trunks",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Mini floral swim trunks featuring a dense hibiscus and foliage pattern with a knotted drawstring.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--velvet-dinner-jacket-bow-tie",
+      "index": 278,
+      "descriptor": "Velvet Dinner Jacket & Bow Tie",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Plush midnight-blue or black velvet tuxedo coat with lustrous silk-satin shawl lapels.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--victorian-steel-boned-corset",
+      "index": 279,
+      "descriptor": "Victorian Steel-Boned Corset",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Brocade or silk corset bodice structured with steel boning, lace-up back eyelets, and ornate trim.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--vintage-washed-graphic-boxy-tee",
+      "index": 280,
+      "descriptor": "Vintage Washed Graphic Boxy Tee",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Heavyweight 240+ GSM cotton t-shirt with dropped shoulders, thick ribbed crewneck collar, and faded screen-printed artwork.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--wide-leg-relaxed-skate-chinos",
+      "index": 281,
+      "descriptor": "Wide-Leg Relaxed Skate Chinos",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Heavy cotton-twill loose-fitting trousers cut wide through the leg and pooling naturally over sneakers.",
+      "isCustom": false
+    },
+    {
+      "id": "wardrobe--wool-leather-varsity-jacket",
+      "index": 282,
+      "descriptor": "Wool & Leather Varsity Jacket",
+      "categoryId": "wardrobe",
+      "category": "Wardrobe",
+      "definition": "Heavy Melton wool body with contrasting leather sleeves, chenille chest patches, and striped ribbed knit collar/cuffs.",
+      "isCustom": false
+    }
+  ]
+}
