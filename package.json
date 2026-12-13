@@ -4,10 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "dev": "vite --port 3000",
+    "build": "npm run build:dist && node scripts/build-standalone.mjs",
+    "build:dist": "tsc -b && vite build",
+    "build:standalone": "npm run build",
     "preview": "vite preview",
+    "lint": "oxlint",
     "parse-taxonomy": "node scripts/parse-taxonomy.js"
   },
   "dependencies": {

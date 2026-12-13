@@ -44,3 +44,14 @@ export interface PromptConfig {
   aspectRatio?: string
   stylize?: number
 }
+
+/**
+ * Everything written to localStorage key `image_prompt_selector_v1_state`.
+ * Bump SCHEMA_VERSION in src/utils/storage.ts and migrate on load if this shape
+ * changes incompatibly.
+ */
+export interface PersistedAppState {
+  schemaVersion: number
+  selectedCategoryId: string
+  query: string
+}

@@ -1,10 +1,25 @@
-import { useMemo, useState } from 'react'
-import { Search, Sparkles, Tag } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { AlertTriangle, Search, Sparkles, Tag } from 'lucide-react'
 import { SEED_TAXONOMY } from './data/seed-taxonomy'
+import { SCHEMA_VERSION, loadPersistedState, savePersistedState } from './utils/storage'
 
 function App() {
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all')
-  const [query, setQuery] = useState('')
+  // Synchronous hydration: the saved filter and search are on screen in the
+  // first render, so there is no spinner and no flicker.
+  const [hydrated] = useState(loadPersistedState)
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>(hydrated.selectedCategoryId)
+  const [query, setQuery] = useState(hydrated.query)
+  const [storageBlocked, setStorageBlocked] = useState(false)
+
+  // Persist on every change. A refused write flips the banner rather than throwing.
+  useEffect(() => {
+    const saved = savePersistedState({
+      schemaVersion: SCHEMA_VERSION,
+      selectedCategoryId,
+      query,
+    })
+    setStorageBlocked(!saved)
+  }, [selectedCategoryId, query])
 
   const filteredTerms = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -52,6 +67,19 @@ function App() {
           </div>
         </div>
       </header>
+
+      {storageBlocked && (
+        <div
+          role="status"
+          className="border-b border-amber-500/30 bg-amber-500/10 px-6 py-2 text-xs text-amber-200"
+        >
+          <span className="mx-auto flex max-w-6xl items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            Changes aren&apos;t being saved in this browser. Private windows and blocked site
+            storage clear your filter and search when the tab closes.
+          </span>
+        </div>
+      )}
 
       <main className="mx-auto max-w-6xl space-y-6 px-6 py-6">
         <section className="flex flex-wrap gap-2">
