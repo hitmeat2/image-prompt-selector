@@ -1,5 +1,19 @@
 # Image Prompt Selector — Session Log
 
+## 2026-12-13 — Pre-handover cleanup: reproducible build, corrected authorship
+
+Preparing the repository to be handed to a dedicated Git/GitHub agent.
+
+- **Build determinism (`12.1`–`12.4`).** A rebuild from unchanged source produced a different artifact. Cause: Tailwind 4's automatic source detection scans every non-ignored file in the project, **including the markdown docs** — the word "invisible" in one sentence of the Executive Summary emitted `.invisible{visibility:hidden}` into the bundle. Documentation edits were therefore changing the shipped file, and no CI check could ever compare the committed artifact against a fresh build.
+  - Fixed by scoping the scan in `src/index.css`: `@import "tailwindcss" source(none);` plus `@source "../index.html";` and `@source "./**/*.{ts,tsx}";`.
+  - Two consecutive builds are now byte-identical. CSS fell from 20.77 kB to 18.89 kB (1.88 kB of dead utilities) and the standalone from 336.4 KB to **334.6 KB**.
+  - `src/index.css` had no Debugging Index entry; it is now **Component 12**, appended per the permanent-numbering rule.
+- **Commit authorship corrected.** All 6 commits were authored `Ronnie <ronni@localhost>`, an address GitHub cannot attribute to the owner's account. History was rewritten to `R Blue <2223291+hitmeat2@users.noreply.github.com>` before the repository's first publication.
+  - `git filter-branch` is unusable in this environment — it exports an MSYS-style `GIT_DIR` that native Git rejects (`fatal: not a git repository: '/c/...'`). Used a `git fast-export` → stream rewrite → `git fast-import` pipeline instead, parsing `data <n>` payloads byte-exactly so blob content could not be corrupted.
+  - Verified: the root tree SHA is **identical** before and after (`8733ab34ced1`), all 6 commits and their dates and messages survive, and `git fsck` is clean. A verified backup bundle was taken first.
+- **Verified:** UI re-checked from `file://` after the CSS scoping — 282 cards render, the fixed dock, the `Compact`/`Detailed`/`JSON` switch and the palette are all intact, so no utility was lost by narrowing the scan.
+- **Docs updated:** `README.md`, `AGENTS.md`, `ARCHITECTURE.md` (new "Build Determinism" section), `DEBUGGING_INDEX.md` (Component 12; range now `1.1`–`12.4`), `DEPLOYMENT_GUIDE.md`, the Executive Summary, all mirrors, and this log.
+
 ## 2026-12-12 — Three output formats for the prompt dock
 
 - **Changed:** The dock can now emit the same selection in three shapes, chosen by a **`Compact`** / **`Detailed`** / **`JSON`** switch (`10.7`), because the plain comma list was not descriptive enough and different targets want different things.

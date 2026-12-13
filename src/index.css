@@ -1,4 +1,14 @@
-@import "tailwindcss";
+/*
+ * Tailwind's automatic source detection scans the whole project, including the
+ * markdown docs, so prose like "invisible" silently emitted utilities into the
+ * bundle and made the build depend on documentation text. Scope it to the code
+ * that can actually use a class, which keeps the standalone artifact
+ * reproducible from source alone.
+ */
+@import "tailwindcss" source(none);
+
+@source "../index.html";
+@source "./**/*.{ts,tsx}";
 
 @layer base {
   body {

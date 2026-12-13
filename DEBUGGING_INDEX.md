@@ -92,7 +92,7 @@
 - **7.4 Leftover-File Guard:** Fails with `Not inlined (raise build.assetsInlineLimit or remove the reference): …` if any non-JS/CSS file remains in `dist/assets/`, if any `src=` / `href=` / CSS `url()` still points at a local file, or if the JS contains `new URL(…, import.meta.url)`.
 - **7.5 `$`-Safe & Script-Tag Escaping:** Every `String.prototype.replace` is given a function callback so `$&`, `$1` and `$'` in minified code are not re-interpreted, and `</script>` inside inlined code is rewritten to `<\/script>`.
 - **7.6 Variant Globals:** Inserts `<script>window.__APP_VARIANT__ = "desktop";</script>` at the top of `<head>`. `VARIANTS` holds only `desktop`; this app has no mobile build.
-- **7.7 Output & Size Log:** Writes `image-prompt-selector-standalone.html` to the project root and logs its size (currently 336.4 KB).
+- **7.7 Output & Size Log:** Writes `image-prompt-selector-standalone.html` to the project root and logs its size (currently 334.6 KB).
 
 ---
 
@@ -134,3 +134,12 @@
 - **11.3 `assemblePromptJson(basePrompt, terms)`:** The **`JSON`** format. Two-space-indented `{ basePrompt, terms: [{ descriptor, category }] }`. Definitions are deliberately **excluded** to keep the payload small for a language model. Not intended for an image generator.
 - **11.4 `buildPrompt(format, basePrompt, terms)`:** Dispatches on `PromptFormat`, defaulting to compact for an unknown value.
 - **11.5 `countWords` / `estimateTokens` / `CLIP_TOKEN_LIMIT`:** Word count by whitespace split; token estimate at `ceil(words × 1.3)`, deliberately approximate because it exists to warn before CLIP truncation rather than to match one tokenizer. `CLIP_TOKEN_LIMIT` is `77`.
+
+---
+
+## Component 12: `src/index.css` (Tailwind Entry & Build Scope)
+
+- **12.1 Scoped Source Detection:** `@import "tailwindcss" source(none);` disables Tailwind 4's automatic project-wide scanning, and two explicit `@source` rules re-add only `../index.html` and `./**/*.{ts,tsx}`.
+- **12.2 Why It Is Scoped:** Automatic detection scans every non-ignored file in the project, including the markdown docs. The word "invisible" in the Executive Summary caused Tailwind to emit `.invisible{visibility:hidden}` into the bundle, so editing prose changed the shipped artifact. Scoping makes the build a function of the code alone and removed 1.88 kB of dead CSS (20.77 kB → 18.89 kB).
+- **12.3 Reproducibility Guarantee:** Two consecutive `npm run build` runs now produce a byte-identical `image-prompt-selector-standalone.html`. If that ever stops being true, suspect a new unscoped source or a non-deterministic step in the bundler, not Tailwind.
+- **12.4 Base Layer:** `@layer base` applies `bg-slate-950 text-slate-100 antialiased` to `body`. Classes used only here still resolve, because this file matches the `./**/*.{ts,tsx}`-adjacent CSS scan of its own `@apply` directives.

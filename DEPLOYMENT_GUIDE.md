@@ -2,7 +2,7 @@
 
 > **Document:** Deployment Guide  
 > **Project:** Image Prompt Selector  
-> **Target File:** `image-prompt-selector-standalone.html` (336.4 KB)  
+> **Target File:** `image-prompt-selector-standalone.html` (334.6 KB)  
 > **Audience:** Developers and whoever hosts the app  
 > **Parent Hub:** [[IPS — Overview]]  
 > **Date:** December 2026  
@@ -20,12 +20,12 @@ npm run build
 `npm run build` runs `tsc -b`, then `vite build` into `dist/`, then `node scripts/build-standalone.mjs`. It prints the result:
 
 ```text
-Built standalone bundle: <app-root>\image-prompt-selector-standalone.html (336.4 KB)
+Built standalone bundle: <app-root>\image-prompt-selector-standalone.html (334.6 KB)
 ```
 
 | Output | Size | Contents |
 |---|---|---|
-| `image-prompt-selector-standalone.html` | 336.4 KB | The whole app: inlined CSS (20.77 kB), inlined module JS (310.53 kB) including React and the 282-term taxonomy, and the favicon as a data URI |
+| `image-prompt-selector-standalone.html` | 334.6 KB | The whole app: inlined CSS (18.89 kB), inlined module JS (310.54 kB) including React and the 282-term taxonomy, and the favicon as a data URI |
 | `dist/` | same assets, unbundled | `index.html` plus `assets/*.css` and `assets/*.js`, for Method B |
 
 There is **no mobile build**. `VARIANTS` in `scripts/build-standalone.mjs` contains only `desktop`; the single file uses responsive breakpoints instead. Re-measure the size after each build and update this table if it moves by more than ~10%.
@@ -101,7 +101,7 @@ The app accepts no URL parameters today. Selected category and search text are p
 
 Run through this after every build, before handing the file to anyone:
 
-- [ ] `npm run build` completes and prints a size within ~10% of 336.4 KB, or the change is explained.
+- [ ] `npm run build` completes and prints a size within ~10% of 334.6 KB, or the change is explained.
 - [ ] The bundler printed no `Not inlined (…)` error.
 - [ ] Open the file by double-click (`file://`): the app renders with no console errors.
 - [ ] DevTools → **Network**: no failed or external requests (expect only the document itself).
@@ -132,7 +132,7 @@ Run through this after every build, before handing the file to anyone:
 
 | Symptom | Cause | Solution |
 |---|---|---|
-| Blank page after double-click | The browser blocked local file scripts, or the file is truncated. | Check the console; re-copy the file and confirm it is ~336.4 KB. |
+| Blank page after double-click | The browser blocked local file scripts, or the file is truncated. | Check the console; re-copy the file and confirm it is ~334.6 KB. |
 | Amber "Changes aren't being saved" banner | Private window, or site data blocked for this origin. | Use a standard window, or allow site data for the file / host. |
 | Filter resets every time the app opens | The file is being opened from a different folder, or a different browser, each time. | Keep the file in one fixed location and open it with one browser. |
 | Users see an old version after an update | The browser cached the HTML under the same file name. | Hard-refresh (`Ctrl + Shift + R`) or set short cache headers. |

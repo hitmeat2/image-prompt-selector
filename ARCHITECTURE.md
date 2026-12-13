@@ -245,6 +245,20 @@ Input resolution order: `--input <path>`, then the vault copy of `Taxonomy Detai
 
 ---
 
+### Build Determinism (`src/index.css`)
+
+`src/index.css` disables Tailwind 4's automatic source detection and re-adds only the code paths:
+
+```css
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "./**/*.{ts,tsx}";
+```
+
+Tailwind 4 otherwise scans every file in the project that is not gitignored — **including the markdown documentation**. The word "invisible" in one sentence of the Executive Summary was enough to emit `.invisible{visibility:hidden}` into the production bundle, which meant editing prose silently changed the shipped artifact and made it impossible to verify the committed file against a fresh build.
+
+With the scope pinned, two consecutive `npm run build` runs produce a byte-identical standalone file, and 1.88 kB of dead CSS disappeared (20.77 kB → 18.89 kB).
+
 ## 5. Standalone Single-File HTML Build (`scripts/build-standalone.mjs`)
 
 1. `npm run build` (the default build) runs `build:dist`, which compiles TypeScript (`tsc -b`) and emits production CSS/JS into `dist/`.
@@ -253,14 +267,14 @@ Input resolution order: `--input <path>`, then the vault copy of `Taxonomy Detai
 4. Works over `http://localhost`, directly from disk (`file://`), or from any static web server, with zero external script requests.
 
 ```text
-┌──────────────── image-prompt-selector-standalone.html (336.4 KB) ───────────────┐
+┌──────────────── image-prompt-selector-standalone.html (334.6 KB) ───────────────┐
 │ <head>                                                                          │
 │   <script>window.__APP_VARIANT__ = "desktop";</script>                          │
 │   <link rel="icon" href="data:image/svg+xml;base64,…">                          │
-│   <style> …20.77 kB Tailwind CSS… </style>                                      │
+│   <style> …18.89 kB Tailwind CSS… </style>                                      │
 │ <body>                                                                          │
 │   <div id="root"></div>                                                         │
-│   <script type="module"> …310.53 kB React + app + 282-term taxonomy… </script>  │
+│   <script type="module"> …310.54 kB React + app + 282-term taxonomy… </script>  │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 

@@ -14,7 +14,7 @@ The taxonomy is generated from an Obsidian note (`Taxonomy Details.md`) into `sr
 
 - **Framework**: React 19 + TypeScript 7 + Vite 8 + Tailwind CSS 4 + `lucide-react`
 - **Persistence**: Automatic browser `localStorage` under the single key `image_prompt_selector_v1_state`, holding `{ schemaVersion, selectedCategoryId, query, basePrompt, selectedTermIds, promptFormat }`. No mirrored `_progress` / `_notes` keys, because the app does not import user files.
-- **Standalone Bundler**: Single-file HTML output (`scripts/build-standalone.mjs` -> `image-prompt-selector-standalone.html`, 336.4 KB).
+- **Standalone Bundler**: Single-file HTML output (`scripts/build-standalone.mjs` -> `image-prompt-selector-standalone.html`, 334.6 KB).
 - **Linting**: `oxlint` via `.oxlintrc.json`.
 - **Mobile build**: none. The desktop file uses responsive Tailwind breakpoints (`sm:`, `lg:`).
 
@@ -47,6 +47,7 @@ npm run parse-taxonomy    # Regenerate src/data/seed-taxonomy.json from Taxonomy
 - `src/utils/`:
   - `storage.ts`: Component 4 — `safeGetItem`, `safeSetItem`, `loadJson`, `loadPersistedState`, `savePersistedState`, `clearPersistedState`, `SCHEMA_VERSION`, `DEFAULT_APP_STATE`.
   - `clipboard.ts`: Component 5 — `copyTextToClipboard`, async clipboard with a `document.execCommand('copy')` fallback for `file://`.
+  - `index.css`: Component 12 — Tailwind entry point. Source detection is **scoped** to `index.html` and `src/**/*.{ts,tsx}`; do not remove the `@source` rules or the docs will leak CSS into the bundle again.
   - `prompt.ts`: Component 11 — `buildPrompt` and the three output formats (`assemblePrompt` compact, `assembleDetailedPrompt`, `assemblePromptJson`), plus `countWords` / `estimateTokens` / `CLIP_TOKEN_LIMIT`.
 - `src/components/`:
   - `CategoryFilter.tsx`: Component 8 — the `All (282)` pill plus one pill per category.

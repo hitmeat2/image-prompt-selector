@@ -13,7 +13,7 @@ A single-purpose browser app that presents a curated visual-style taxonomy — *
 
 - [[IPS — Agents Guide]] *(Mirrors `AGENTS.md`)*
 - [[IPS — Architecture & Data Model]] — Data models, build-time term keying, `localStorage` persistence, component hierarchy, taxonomy generation and the single-file build
-- [[IPS — Debugging Index]] — Numbered component & feature inventory (`1.1`–`11.5`) for targeted issue reporting
+- [[IPS — Debugging Index]] — Numbered component & feature inventory (`1.1`–`12.4`) for targeted issue reporting
 - [[IPS — How To Run Locally]] — Local Vite dev server, production build, standalone HTML bundle, taxonomy regeneration and troubleshooting
 - [[IPS — How To Guide]] — Complete operator manual for category filtering, descriptor search, prompt assembly and copying
 - [[IPS — Executive Summary]] — Capability brief and operational value (`Informationals/`)
@@ -48,7 +48,7 @@ A single-purpose browser app that presents a curated visual-style taxonomy — *
    - Storage failures never crash the app: `safeSetItem` returns `false` and an amber `#fee685` banner reports that changes aren't being saved. Selections referencing terms that no longer exist are pruned on load.
 
 6. **Single-File Standalone Deliverable (`scripts/build-standalone.mjs`, `vite.config.ts`)**
-   - `npm run build` type-checks, builds, then inlines all CSS, module JS and the favicon into `image-prompt-selector-standalone.html` (336.4 KB) with zero external requests, failing the build if any asset is left as a separate file.
+   - `npm run build` type-checks, builds, then inlines all CSS, module JS and the favicon into `image-prompt-selector-standalone.html` (334.6 KB) with zero external requests, failing the build if any asset is left as a separate file.
    - Runs by double-click from `file://`, from `http://localhost:3000` in development, or from any static web server.
 
 ---

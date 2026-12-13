@@ -48,7 +48,7 @@ Current practice — each author inventing descriptive language from memory — 
 
 ### Pillar 5: Standalone Portability
 
-- The deliverable is **one self-contained 336.4 KB HTML file** with zero external requests — no CDN, no API, no fonts fetched at runtime. It is opened by double-click.
+- The deliverable is **one self-contained 334.6 KB HTML file** with zero external requests — no CDN, no API, no fonts fetched at runtime. It is opened by double-click.
 - The same file can be dropped onto any static web server (IIS, nginx, Apache, an internal share) with no server-side code, and needs no environment variables or configuration to run. This removes failure 4 and makes the capability deployable to offline and restricted workstations.
 
 ---
