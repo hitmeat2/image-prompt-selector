@@ -42,6 +42,8 @@ export interface SeedTaxonomy {
 
 export type GeneratorMode = 'midjourney' | 'stable-diffusion' | 'flux'  // (planned) target generator presets
 
+export type PromptFormat = 'compact' | 'detailed' | 'json'  // Output shape chosen in the prompt dock
+
 export interface SelectedTerm {   // (planned) one chip in the prompt builder
   termId: string
   descriptor: string
@@ -64,6 +66,7 @@ export interface PersistedAppState {
   query: string              // Raw text in the search box
   basePrompt: string         // The user's own description, typed into the prompt dock
   selectedTermIds: string[]  // Term.id values, in the order the user picked them
+  promptFormat: PromptFormat // Which of the three output formats the dock is showing
 }
 ```
 
@@ -102,8 +105,9 @@ No collision suffix is present in the current dataset: all 282 ids are unique on
 
 ### `localStorage` Single-Key Storage
 
-- **`image_prompt_selector_v1_state`:** Stores `{ schemaVersion: 1, selectedCategoryId, query, basePrompt, selectedTermIds }`. Written by `savePersistedState()` on every state change.
-- `basePrompt` and `selectedTermIds` were added **without** bumping `v1`, because `loadPersistedState()` validates each field on its own and substitutes a default for anything missing or of the wrong type. State written by the previous build therefore loads cleanly with an empty prompt and no selections — an additive change, not an incompatible one.
+- **`image_prompt_selector_v1_state`:** Stores `{ schemaVersion: 1, selectedCategoryId, query, basePrompt, selectedTermIds, promptFormat }`. Written by `savePersistedState()` on every state change.
+- `basePrompt`, `selectedTermIds` and `promptFormat` were each added **without** bumping `v1`, because `loadPersistedState()` validates each field on its own and substitutes a default for anything missing or of the wrong type. State written by an earlier build therefore loads cleanly with an empty prompt, no selections and the compact format — additive changes, not incompatible ones.
+- `promptFormat` is additionally checked against the allowed union, so an unknown value falls back to `'compact'` rather than leaving the dock in an undefined state.
 - Only term **ids** are stored, never descriptor text. On load, ids that no longer exist in `SEED_TAXONOMY` are discarded, so regenerating the taxonomy can shrink a saved selection but can never produce a broken chip.
 - No `_progress` or `_notes` mirror keys: the framework requires those only for apps whose main data comes from a user-imported file. This app's data is compiled in.
 - Every key is written through `safeSetItem()`, which returns `false` instead of throwing on `SecurityError` (storage blocked) or `QuotaExceededError`. `App.tsx` turns that `false` into the amber banner (Debugging Index `1.3`).
@@ -137,19 +141,30 @@ Both paths require a genuine user gesture. A click synthesized in script without
 ### Prompt Assembly (`src/utils/prompt.ts`)
 
 ```text
-basePrompt: "A lone saxophone player on a fire escape"
-selectedTermIds: ["style-genre--film-noir",
-                  "lighting--golden-hour-sunset",
-                  "material-texture--grainy-film-texture"]
+basePrompt + selectedTermIds (pick order)
         │
-        ▼ resolve ids to Term objects, in pick order (App.tsx useMemo)
-descriptors: ["Film Noir", "Golden Hour Sunset", "grainy film texture"]
+        ▼ resolve ids to Term objects (App.tsx useMemo)
         │
-        ▼ assemblePrompt(basePrompt, descriptors): trim each, drop empties, join with ", "
-"A lone saxophone player on a fire escape, Film Noir, Golden Hour Sunset, grainy film texture"
+        ▼ buildPrompt(promptFormat, basePrompt, terms)
+        │
+        ├── 'compact'  ──▶ assemblePrompt()         trim, drop empties, join with ", "
+        ├── 'detailed' ──▶ assembleDetailedPrompt() "<Category>: <Descriptor> — <definition>." per term
+        └── 'json'     ──▶ assemblePromptJson()     { basePrompt, terms: [{ descriptor, category }] }
 ```
 
-`assemblePrompt` is pure and browser-independent. Selection order, not taxonomy order, determines the order of descriptors in the output, so the user controls emphasis by the order in which they click.
+All three are pure and browser-independent. Selection order, not taxonomy order, determines the order of descriptors in every format, so the user controls emphasis by the order in which they click.
+
+### Why three formats
+
+| Format | Target | Why |
+|---|---|---|
+| `compact` | Stable Diffusion, SDXL, Midjourney | CLIP's context window truncates at **77 tokens**; a five-term compact prompt is roughly 29 and leaves room to spare |
+| `detailed` | Flux, DALL·E 3, Midjourney v6+ | T5/LLM text encoders reward natural language. Carrying each definition (mean 12.1 words across the 282 terms) turns five picks into roughly 129 tokens — past CLIP, deliberately |
+| `json` | A language model, or a saved recipe | Structured input for the *(planned)* AI enhancement step. Definitions are **omitted** to keep the payload small; a model already knows these terms. Pasting JSON into an image generator tokenizes the braces and quotes, so the UI never warns about its token count |
+
+`estimateTokens()` is a deliberate approximation (`ceil(words × 1.3)`): it exists to warn before CLIP truncation, not to reproduce any one tokenizer.
+
+`assembleDetailedPrompt` normalizes sentence endings with `endWithPeriod()` rather than concatenating blindly. Exactly one definition in the dataset (`Vacation-Themed Anthropomorphism`) has no trailing period, and one (`worn / distressed cloth`) already contains an em dash, so the separator is ` — ` with spaces to stay unambiguous.
 
 ---
 
@@ -179,7 +194,9 @@ App (src/App.tsx)                       ← owns all state
     ├── "Copy Prompt" button (ClipboardCopy icon)
     ├── "Clear All" button (Trash2 icon, confirms first)
     ├── Selected chip[] (X icon, click to remove)
-    └── Live assembled-prompt preview (monospace, select-all)
+    ├── Format switch: "Compact" | "Detailed" | "JSON"
+    ├── Word & token counter (amber past 77 tokens, compact/detailed only)
+    └── Live assembled-prompt preview (monospace, select-all, <pre>)
 ```
 
 ### Palette (measured from the rendered app)
@@ -236,14 +253,14 @@ Input resolution order: `--input <path>`, then the vault copy of `Taxonomy Detai
 4. Works over `http://localhost`, directly from disk (`file://`), or from any static web server, with zero external script requests.
 
 ```text
-┌──────────────── image-prompt-selector-standalone.html (333.9 KB) ───────────────┐
+┌──────────────── image-prompt-selector-standalone.html (336.4 KB) ───────────────┐
 │ <head>                                                                          │
 │   <script>window.__APP_VARIANT__ = "desktop";</script>                          │
 │   <link rel="icon" href="data:image/svg+xml;base64,…">                          │
-│   <style> …20.49 kB Tailwind CSS… </style>                                      │
+│   <style> …20.77 kB Tailwind CSS… </style>                                      │
 │ <body>                                                                          │
 │   <div id="root"></div>                                                         │
-│   <script type="module"> …308.29 kB React + app + 282-term taxonomy… </script>  │
+│   <script type="module"> …310.53 kB React + app + 282-term taxonomy… </script>  │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 

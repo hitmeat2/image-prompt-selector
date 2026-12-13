@@ -1,4 +1,4 @@
-import type { PersistedAppState } from '../types'
+import type { PersistedAppState, PromptFormat } from '../types'
 
 /** Namespaced so the app can share a file:// or web-server origin with other apps. */
 const PREFIX = 'image_prompt_selector_v1_'
@@ -6,12 +6,15 @@ const STATE_KEY = 'state'
 
 export const SCHEMA_VERSION = 1
 
+const PROMPT_FORMATS: PromptFormat[] = ['compact', 'detailed', 'json']
+
 export const DEFAULT_APP_STATE: PersistedAppState = {
   schemaVersion: SCHEMA_VERSION,
   selectedCategoryId: 'all',
   query: '',
   basePrompt: '',
   selectedTermIds: [],
+  promptFormat: 'compact',
 }
 
 export function safeGetItem(key: string): string | null {
@@ -62,6 +65,11 @@ export function loadPersistedState(): PersistedAppState {
     selectedTermIds: Array.isArray(stored.selectedTermIds)
       ? stored.selectedTermIds.filter((id): id is string => typeof id === 'string')
       : DEFAULT_APP_STATE.selectedTermIds,
+    promptFormat:
+      typeof stored.promptFormat === 'string' &&
+      PROMPT_FORMATS.includes(stored.promptFormat as PromptFormat)
+        ? (stored.promptFormat as PromptFormat)
+        : DEFAULT_APP_STATE.promptFormat,
   }
 }
 

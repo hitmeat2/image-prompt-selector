@@ -42,7 +42,7 @@ Navigate to **[http://localhost:3000](http://localhost:3000)** in Chrome, Edge, 
 
 1. Generate the single-file bundle: `npm run build`
 2. Open `<app-root>/image-prompt-selector-standalone.html` directly in Chrome, Edge, or Firefox (or serve it from any static web server; see `DEPLOYMENT_GUIDE.md`).
-3. Your selected category, search text, prompt description and chosen descriptors persist in `localStorage` under `image_prompt_selector_v1_state`, so closing the tab or the whole browser and reopening the file restores exactly where you were.
+3. Your selected category, search text, prompt description, chosen descriptors and output format persist in `localStorage` under `image_prompt_selector_v1_state`, so closing the tab or the whole browser and reopening the file restores exactly where you were.
 
 The dev server and the standalone file are **different origins**, so each keeps its own saved state. Work done at `http://localhost:3000` does not appear in the double-clicked file, and vice versa.
 

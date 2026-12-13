@@ -2,7 +2,7 @@
 
 > **Document:** Deployment Guide  
 > **Project:** Image Prompt Selector  
-> **Target File:** `image-prompt-selector-standalone.html` (333.9 KB)  
+> **Target File:** `image-prompt-selector-standalone.html` (336.4 KB)  
 > **Audience:** Developers and whoever hosts the app  
 > **Parent Hub:** [[IPS — Overview]]  
 > **Date:** December 2026  
@@ -20,12 +20,12 @@ npm run build
 `npm run build` runs `tsc -b`, then `vite build` into `dist/`, then `node scripts/build-standalone.mjs`. It prints the result:
 
 ```text
-Built standalone bundle: <app-root>\image-prompt-selector-standalone.html (333.9 KB)
+Built standalone bundle: <app-root>\image-prompt-selector-standalone.html (336.4 KB)
 ```
 
 | Output | Size | Contents |
 |---|---|---|
-| `image-prompt-selector-standalone.html` | 333.9 KB | The whole app: inlined CSS (20.49 kB), inlined module JS (308.29 kB) including React and the 282-term taxonomy, and the favicon as a data URI |
+| `image-prompt-selector-standalone.html` | 336.4 KB | The whole app: inlined CSS (20.77 kB), inlined module JS (310.53 kB) including React and the 282-term taxonomy, and the favicon as a data URI |
 | `dist/` | same assets, unbundled | `index.html` plus `assets/*.css` and `assets/*.js`, for Method B |
 
 There is **no mobile build**. `VARIANTS` in `scripts/build-standalone.mjs` contains only `desktop`; the single file uses responsive breakpoints instead. Re-measure the size after each build and update this table if it moves by more than ~10%.
@@ -101,7 +101,7 @@ The app accepts no URL parameters today. Selected category and search text are p
 
 Run through this after every build, before handing the file to anyone:
 
-- [ ] `npm run build` completes and prints a size within ~10% of 333.9 KB, or the change is explained.
+- [ ] `npm run build` completes and prints a size within ~10% of 336.4 KB, or the change is explained.
 - [ ] The bundler printed no `Not inlined (…)` error.
 - [ ] Open the file by double-click (`file://`): the app renders with no console errors.
 - [ ] DevTools → **Network**: no failed or external requests (expect only the document itself).
@@ -110,9 +110,10 @@ Run through this after every build, before handing the file to anyone:
 - [ ] Typing in the search box filters by descriptor, definition and category.
 - [ ] Clicking a term card selects it (indigo border, check badge) and adds a chip to the prompt dock; clicking again removes it.
 - [ ] Typing in the dock textarea and selecting descriptors updates the live preview, joined with `, `.
-- [ ] **`Copy Prompt`** reports **`Copied!`** and the clipboard holds the previewed text when pasted elsewhere.
+- [ ] Switching **`Compact`** / **`Detailed`** / **`JSON`** rewrites the preview, and the counter turns amber on `Detailed` past 77 tokens but never on `JSON`.
+- [ ] **`Copy Prompt`** reports **`Copied!`** and the clipboard holds the previewed text **in the selected format** when pasted elsewhere.
 - [ ] **`Clear All`** asks for confirmation; Cancel changes nothing, OK empties the textarea and all chips.
-- [ ] Set a category, a search term, prompt text and descriptors, fully close and reopen the browser: all four are restored.
+- [ ] Set a category, a search term, prompt text, descriptors and a non-default format, fully close and reopen the browser: all five are restored.
 - [ ] In a Private / Incognito window, the app still loads and works.
 
 ---
@@ -131,10 +132,12 @@ Run through this after every build, before handing the file to anyone:
 
 | Symptom | Cause | Solution |
 |---|---|---|
-| Blank page after double-click | The browser blocked local file scripts, or the file is truncated. | Check the console; re-copy the file and confirm it is ~333.9 KB. |
+| Blank page after double-click | The browser blocked local file scripts, or the file is truncated. | Check the console; re-copy the file and confirm it is ~336.4 KB. |
 | Amber "Changes aren't being saved" banner | Private window, or site data blocked for this origin. | Use a standard window, or allow site data for the file / host. |
 | Filter resets every time the app opens | The file is being opened from a different folder, or a different browser, each time. | Keep the file in one fixed location and open it with one browser. |
 | Users see an old version after an update | The browser cached the HTML under the same file name. | Hard-refresh (`Ctrl + Shift + R`) or set short cache headers. |
+| An image generator produces nonsense from a pasted prompt | The **`JSON`** format was pasted into an image generator instead of a language model. | Switch to **`Compact`** or **`Detailed`** and copy again. |
+| A generator seems to ignore the last few descriptors | The prompt exceeded Stable Diffusion's 77-token window, which truncates silently. | Watch for the amber counter; switch to **`Compact`** or remove descriptors. |
 | Term list is out of date | The taxonomy JSON was not regenerated before the build. | `npm run parse-taxonomy`, then `npm run build`. |
 | `Missing dist/index.html. Run "npm run build:dist" first.` | The bundler was run on its own. | Use `npm run build`, which runs both steps. |
 | `Not inlined (raise build.assetsInlineLimit or remove the reference): …` | A newly added asset was emitted as a separate file. | Raise `build.assetsInlineLimit` in `vite.config.ts`, or import the asset from `src/assets/` instead of `public/`. |

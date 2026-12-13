@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ClipboardCopy, Trash2, X } from 'lucide-react'
-import type { Term } from '../types'
+import type { PromptFormat, Term } from '../types'
 import { copyTextToClipboard } from '../utils/clipboard'
+import { CLIP_TOKEN_LIMIT, countWords, estimateTokens } from '../utils/prompt'
 
 interface PromptBuilderProps {
   basePrompt: string
@@ -10,13 +11,33 @@ interface PromptBuilderProps {
   onRemoveTerm: (termId: string) => void
   onClearAll: () => void
   assembledPrompt: string
+  format: PromptFormat
+  onFormatChange: (format: PromptFormat) => void
 }
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
+const FORMATS: { id: PromptFormat; label: string; hint: string }[] = [
+  {
+    id: 'compact',
+    label: 'Compact',
+    hint: 'Comma-separated descriptors. Best for Stable Diffusion and Midjourney.',
+  },
+  {
+    id: 'detailed',
+    label: 'Detailed',
+    hint: 'Category, descriptor and full definition per sentence. Best for Flux, DALL·E 3 and Midjourney v6+.',
+  },
+  {
+    id: 'json',
+    label: 'JSON',
+    hint: 'Structured descriptors and categories. For handing to a language model or saving a recipe — not for pasting into an image generator.',
+  },
+]
+
 /**
- * Fixed bottom dock: the user's own description, the chips they picked, a live
- * preview of the assembled prompt, and the copy / clear actions.
+ * Fixed bottom dock: the user's own description, the chips they picked, the
+ * output format switch, a live preview, and the copy / clear actions.
  */
 export function PromptBuilder({
   basePrompt,
@@ -25,6 +46,8 @@ export function PromptBuilder({
   onRemoveTerm,
   onClearAll,
   assembledPrompt,
+  format,
+  onFormatChange,
 }: PromptBuilderProps) {
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const timeoutRef = useRef<number | undefined>(undefined)
@@ -32,7 +55,14 @@ export function PromptBuilder({
   // Clear the pending "Copied!" reset if the component unmounts first.
   useEffect(() => () => window.clearTimeout(timeoutRef.current), [])
 
-  const hasContent = assembledPrompt.length > 0
+  // Emptiness is judged on the inputs, not the output: the JSON format produces
+  // a non-empty string even with nothing selected.
+  const hasContent = basePrompt.trim().length > 0 || selectedTerms.length > 0
+
+  const words = hasContent ? countWords(assembledPrompt) : 0
+  const tokens = hasContent ? estimateTokens(assembledPrompt) : 0
+  // The CLIP window only matters for text actually sent to an image generator.
+  const overClipLimit = hasContent && format !== 'json' && tokens > CLIP_TOKEN_LIMIT
 
   async function handleCopy() {
     const ok = await copyTextToClipboard(assembledPrompt)
@@ -112,9 +142,46 @@ export function PromptBuilder({
           ))}
         </div>
 
-        <p className="max-h-16 overflow-y-auto rounded-md bg-slate-950 px-3 py-2 font-mono text-[11px] leading-relaxed break-words text-slate-300 select-all">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div
+            role="group"
+            aria-label="Prompt format"
+            className="inline-flex overflow-hidden rounded-lg border border-slate-700"
+          >
+            {FORMATS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => onFormatChange(option.id)}
+                title={option.hint}
+                aria-pressed={format === option.id}
+                className={`px-3 py-1 text-[11px] font-medium transition ${
+                  format === option.id
+                    ? 'bg-indigo-500 text-white'
+                    : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+
+          <span
+            className={`text-[11px] ${overClipLimit ? 'text-amber-200' : 'text-slate-500'}`}
+            title={
+              format === 'json'
+                ? 'JSON is for a language model, not an image generator, so the CLIP limit does not apply.'
+                : `Rough estimate at ~1.3 tokens per word. Stable Diffusion and SDXL truncate past ${CLIP_TOKEN_LIMIT} tokens.`
+            }
+          >
+            {words} words · ~{tokens} tokens
+            {overClipLimit && ` · over the ${CLIP_TOKEN_LIMIT}-token Stable Diffusion limit`}
+          </span>
+        </div>
+
+        <pre className="max-h-28 overflow-y-auto rounded-md bg-slate-950 px-3 py-2 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-slate-300 select-all">
           {hasContent ? assembledPrompt : 'Your prompt will appear here.'}
-        </p>
+        </pre>
       </div>
     </footer>
   )

@@ -29,6 +29,9 @@ export interface SeedTaxonomy {
 
 export type GeneratorMode = 'midjourney' | 'stable-diffusion' | 'flux'
 
+/** Output shape chosen in the prompt dock. */
+export type PromptFormat = 'compact' | 'detailed' | 'json'
+
 export interface SelectedTerm {
   termId: string
   descriptor: string
@@ -58,4 +61,5 @@ export interface PersistedAppState {
   query: string
   basePrompt: string        // The user's own description, typed into the prompt builder
   selectedTermIds: string[] // Term.id values, in the order the user picked them
+  promptFormat: PromptFormat // Which output format the dock is showing
 }

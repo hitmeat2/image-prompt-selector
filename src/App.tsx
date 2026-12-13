@@ -5,7 +5,8 @@ import { CategoryFilter } from './components/CategoryFilter'
 import { PromptBuilder } from './components/PromptBuilder'
 import { TermCard } from './components/TermCard'
 import { SCHEMA_VERSION, loadPersistedState, savePersistedState } from './utils/storage'
-import { assemblePrompt } from './utils/prompt'
+import { buildPrompt } from './utils/prompt'
+import type { PromptFormat } from './types'
 
 function App() {
   // Synchronous hydration: the saved filter, search, prompt text and picks are on
@@ -18,6 +19,7 @@ function App() {
     // Drop ids that no longer exist, e.g. after the taxonomy was regenerated.
     hydrated.selectedTermIds.filter((id) => SEED_TAXONOMY.terms.some((term) => term.id === id)),
   )
+  const [promptFormat, setPromptFormat] = useState<PromptFormat>(hydrated.promptFormat)
   const [storageBlocked, setStorageBlocked] = useState(false)
 
   // Persist on every change. A refused write flips the banner rather than throwing.
@@ -28,9 +30,10 @@ function App() {
       query,
       basePrompt,
       selectedTermIds,
+      promptFormat,
     })
     setStorageBlocked(!saved)
-  }, [selectedCategoryId, query, basePrompt, selectedTermIds])
+  }, [selectedCategoryId, query, basePrompt, selectedTermIds, promptFormat])
 
   const filteredTerms = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -57,8 +60,8 @@ function App() {
   )
 
   const assembledPrompt = useMemo(
-    () => assemblePrompt(basePrompt, selectedTerms.map((term) => term.descriptor)),
-    [basePrompt, selectedTerms],
+    () => buildPrompt(promptFormat, basePrompt, selectedTerms),
+    [promptFormat, basePrompt, selectedTerms],
   )
 
   function toggleTerm(termId: string) {
@@ -153,6 +156,8 @@ function App() {
         onRemoveTerm={removeTerm}
         onClearAll={clearAll}
         assembledPrompt={assembledPrompt}
+        format={promptFormat}
+        onFormatChange={setPromptFormat}
       />
     </div>
   )

@@ -1,5 +1,21 @@
 # Image Prompt Selector — Session Log
 
+## 2026-12-12 — Three output formats for the prompt dock
+
+- **Changed:** The dock can now emit the same selection in three shapes, chosen by a **`Compact`** / **`Detailed`** / **`JSON`** switch (`10.7`), because the plain comma list was not descriptive enough and different targets want different things.
+  - **`Compact`** is the previous behaviour, kept as the default (`11.1`).
+  - **`Detailed`** writes one sentence per descriptor as `<Category>: <Descriptor> — <definition>`, finally putting the 282 definitions (mean 12.1 words) into the prompt itself (`11.2`). `endWithPeriod()` normalizes sentence endings, which matters because one definition in the dataset has no trailing period.
+  - **`JSON`** emits `{ basePrompt, terms: [{ descriptor, category }] }` — deliberately without definitions — for handing to a language model or saving a recipe (`11.3`). It is the payload the *(planned)* AI enhancement step will POST.
+  - Added a live word and token counter (`10.8`) that turns amber past `CLIP_TOKEN_LIMIT` (77) on the two generator formats and never on JSON, so Stable Diffusion's silent truncation becomes visible.
+  - `hasContent` is now judged from the inputs rather than the output string (`10.9`), because JSON renders a non-empty object even when nothing is selected.
+  - `PersistedAppState` gained `promptFormat`, validated against the allowed union with a fallback to `compact` (`1.20`, `3.4`, `4.9`), again with no schema bump.
+- **Docs updated:** `README.md`, `AGENTS.md`, `ARCHITECTURE.md` (new "Why three formats" table and rewritten assembly diagram), `DEBUGGING_INDEX.md` (`1.20`, `3.4`, `4.9`, `10.7`–`10.9`, `11.1`–`11.5`), `HOW_TO_RUN_LOCALLY.md`, `HOW_TO_GUIDE.md` (new format sections with worked examples), `DEPLOYMENT_GUIDE.md` (two new troubleshooting rows), both `Informationals/` docs, all nine Obsidian mirrors, `IPS — How-To Flowchart Image Prompt.md`, and this log.
+- **Verified:** `npm run build` with `tsc -b` clean; standalone now 336.4 KB. From `file://` with five real picks: `Compact` 22 words / ~29 tokens with no warning; `Detailed` 99 words / ~129 tokens with the amber over-limit notice; `JSON` 59 words with no warning and the expected object. Reloaded and confirmed the chosen format persisted. Switched to `Detailed`, clicked **`Copy Prompt`** with a real mouse event, and pasted back to confirm the clipboard held the detailed text rather than the compact one.
+- **Follow-ups:**
+  - The token figure is an estimate (`ceil(words × 1.3)`), not a real tokenizer. Good enough to warn, not to audit.
+  - `oxlint`'s single `react(set-state-in-effect)` warning on the persistence effect is unchanged and still intentional.
+  - Generator-specific syntax (Midjourney `--ar`, SD parenthesis weighting) is still unbuilt; the format switch chooses prose shape, not syntax.
+
 ## 2026-12-12 — Prompt construction engine (roadmap Phase 3 core)
 
 - **Changed:** The app now assembles and copies prompts, not just browses vocabulary.

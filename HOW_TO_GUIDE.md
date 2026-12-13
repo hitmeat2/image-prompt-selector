@@ -15,7 +15,7 @@
 3. [Browsing by Category](#3-browsing-by-category)
 4. [Searching Descriptors](#4-searching-descriptors)
 5. [Reading and Selecting a Term Card](#5-reading-and-selecting-a-term-card)
-6. [Building and Copying a Prompt](#6-building-and-copying-a-prompt)
+6. [Building and Copying a Prompt](#6-building-and-copying-a-prompt) — including the three output formats
 7. [Persistence: What the App Remembers](#7-persistence-what-the-app-remembers)
 8. [Button & Control Reference Matrix](#8-button--control-reference-matrix)
 9. [Not Yet Built](#9-not-yet-built)
@@ -141,34 +141,82 @@ Below the textarea is the selected-descriptor row. It starts at **`No descriptor
 - Chips appear **in the order you clicked them**, which is the order they appear in the prompt. Pick the descriptors that matter most first.
 - **Click a chip to remove it.** Each carries an `✕` and the tooltip `Remove <descriptor>`.
 
-### Read the live preview
+### Choose an output format
 
-The monospace strip at the bottom of the dock shows the finished prompt, rebuilt on every keystroke and every click. Empty, it reads **`Your prompt will appear here.`**
+Above the preview is a three-way switch. It changes what gets built and what gets copied — pick the one that matches where you are pasting.
 
-Your description and the descriptors are joined with commas:
+#### **`Compact`** (default)
+
+Your description and the descriptors, joined with commas:
 
 ```text
-A lone saxophone player on a fire escape, Film Noir, Golden Hour Sunset, grainy film texture
+A lone saxophone player on a fire escape, Film Noir, Golden Hour Sunset, grainy film texture, Dutch Angle (Canted), Rainy Neon Alleyway
 ```
+
+Use it for **Stable Diffusion, SDXL and Midjourney**. Short, and it stays inside the 77-token window those models read.
+
+#### **`Detailed`**
+
+One sentence per descriptor, carrying its category and its full definition:
+
+```text
+A lone saxophone player on a fire escape. Style / Genre: Film Noir — Moody black-and-white
+cinematic style with venetian blind shadows, stark silhouettes, and smoky haze. Lighting:
+Golden Hour Sunset — Natural, warm, early-evening sunlight throwing orange, pink, and gold
+light over the scene. ...
+```
+
+Use it for **Flux, DALL·E 3 and Midjourney v6+**, which read long natural language and reward the extra detail. The same five picks run to about 129 tokens, so expect the counter to turn amber.
+
+#### **`JSON`**
+
+A structured payload of your description plus each descriptor and its category:
+
+```json
+{
+  "basePrompt": "A lone saxophone player on a fire escape",
+  "terms": [
+    { "descriptor": "Film Noir", "category": "Style / Genre" },
+    { "descriptor": "Golden Hour Sunset", "category": "Lighting" }
+  ]
+}
+```
+
+Use it to hand your selection to a **language model** — ChatGPT, Claude, or a local model — and ask it to write the finished prompt, or to save a recipe you can rebuild later. Definitions are left out deliberately to keep it small; the model already knows these terms.
+
+> ⚠️ **Don't paste JSON into an image generator.** It will read the braces and quote marks as part of your prompt and give you nonsense.
+
+### Watch the token counter
+
+To the right of the switch: **`22 words · ~29 tokens`**.
+
+Stable Diffusion and SDXL cut a prompt off at **77 tokens** and say nothing, so anything past that point is silently discarded. When your estimate crosses that line on **`Compact`** or **`Detailed`**, the counter turns amber and adds **`· over the 77-token Stable Diffusion limit`**.
+
+- The count is an **estimate** (about 1.3 tokens per word). It exists to warn you before truncation, not to match any one model's tokenizer exactly.
+- **`JSON`** never warns, because it isn't going to an image generator.
+
+### Read the live preview
+
+The monospace strip at the bottom of the dock shows the finished prompt in the chosen format, rebuilt on every keystroke, click and format change. Empty, it reads **`Your prompt will appear here.`**
 
 The preview text is selectable, so you can also select and copy it by hand.
 
 ### Copy it
 
-- **`Copy Prompt`** (indigo, clipboard icon) copies the assembled prompt. The label confirms with **`Copied!`** for two seconds, or warns **`Copy failed`** if the browser refused. The button is greyed out while the prompt is empty.
+- **`Copy Prompt`** (indigo, clipboard icon) copies the assembled prompt **in whichever format is currently selected**. The label confirms with **`Copied!`** for two seconds, or warns **`Copy failed`** if the browser refused. The button is greyed out while the prompt is empty.
 - Copying works from the double-clicked file as well as over `http://localhost`.
 - If you ever see **`Copy failed`**, select the preview text and press `Ctrl + C` instead.
 
 ### Start over
 
 - **`Clear All`** (outlined, bin icon) empties **both** the textarea and every chip. Because that discards your typed work, it asks first: **"Clear your prompt text and all selected descriptors?"** Click Cancel and nothing changes. The button is greyed out when there is nothing to clear.
-- `Clear All` does **not** reset your category pill or your search text.
+- `Clear All` does **not** reset your category pill, your search text, or your chosen output format.
 
 ---
 
 ## 7. Persistence: What the App Remembers
 
-- **Automatic Browser Persistence:** your selected category, search text, prompt description and chosen descriptors are saved to `localStorage` under the key `image_prompt_selector_v1_state` every time any of them changes. Reload the page, close the tab, or quit the browser entirely — a half-written prompt is still there when you come back.
+- **Automatic Browser Persistence:** your selected category, search text, prompt description, chosen descriptors and output format are saved to `localStorage` under the key `image_prompt_selector_v1_state` every time any of them changes. Reload the page, close the tab, or quit the browser entirely — a half-written prompt is still there when you come back.
 - **What is *not* saved:** the taxonomy itself is compiled into the app and cannot be changed from the UI, and there is no history of previously copied prompts.
 - **If saving fails:** an amber banner appears under the header reading **"Changes aren't being saved in this browser. Private windows and blocked site storage clear your prompt, picks, filter and search when the tab closes."** The app keeps working normally; it just will not remember anything after the tab closes.
 - **Private / Incognito windows** clear storage when the last private window closes, so expect the app to forget your prompt.
@@ -192,6 +240,8 @@ The preview text is selectable, so you can also select and copy it by hand.
 | Prompt dock | Description textarea | — | Your own wording; always leads the assembled prompt |
 | Prompt dock | Selected counter | — | Reads `No descriptors selected` or `<n> selected` |
 | Prompt dock | Descriptor chip | ✖️ `X` | Click to remove that descriptor from the prompt |
+| Prompt dock | **`Compact`** / **`Detailed`** / **`JSON`** | — | Chooses the output format; the active one is filled indigo. Hover any of them for what it is for |
+| Prompt dock | Word & token counter | — | Reads `<n> words · ~<n> tokens`; turns amber past 77 tokens on `Compact` and `Detailed` |
 | Prompt dock | **`Copy Prompt`** | 📋 `ClipboardCopy` | Copies the assembled prompt; shows `Copied!` or `Copy failed` for two seconds. Disabled when empty |
 | Prompt dock | **`Clear All`** | 🗑️ `Trash2` | Clears the description and every chip (with confirmation). Disabled when empty |
 | Prompt dock | Live preview | — | Selectable monospace text of the finished prompt |
@@ -206,7 +256,7 @@ These are described in `IDEA.md` and the project roadmap, and are **not** in the
 
 - *(planned)* Adding, editing or deleting descriptors and categories.
 - *(planned)* Drag-to-reorder for the selected chips. Order is currently the order you clicked, and the only way to change it is to remove a chip and re-add it.
-- *(planned)* Per-descriptor weighting, a negative-prompt field, and generator-specific presets for Midjourney, Stable Diffusion and Flux.
+- *(planned)* Per-descriptor weighting, a negative-prompt field, and generator-specific syntax presets (Midjourney `--ar` flags, Stable Diffusion parenthesis weighting). The format switch chooses prose shape, not generator-specific syntax.
 - *(planned)* Inline `@` / `/` autocomplete inside the description textarea.
 - *(planned)* AI prompt enhancement against an OpenAI-compatible endpoint, with a side-by-side comparison of your prompt and the model's.
 - *(planned)* Import / export of the taxonomy, and a light-mode toggle.

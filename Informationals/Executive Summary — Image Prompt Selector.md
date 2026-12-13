@@ -37,6 +37,8 @@ Current practice — each author inventing descriptive language from memory — 
 
 - Authors write their subject in their own words and click descriptors to attach them; the application assembles the finished prompt live and copies it in one click. The vocabulary is therefore applied correctly by construction, rather than retyped from memory — the step where house terminology was previously lost.
 - Descriptor order follows the order the author selected, giving deliberate control over emphasis, and any descriptor can be removed from the assembled prompt without retyping the rest.
+- **Three output formats serve three different downstream tools** from one selection: a compact tag list for Stable Diffusion and Midjourney, a detailed form that carries each term's governed definition into the prompt for Flux and DALL·E 3, and a structured JSON payload for a language model. A live token estimate warns before Stable Diffusion's 77-token window silently truncates a prompt — a failure mode that is otherwise invisible to the author.
+- The detailed format is where the governed definitions earn their keep: the organization's own wording reaches the generator verbatim, rather than being approximated by whoever is writing that day.
 
 ### Pillar 4: Resilience and Zero Data Risk
 
@@ -46,7 +48,7 @@ Current practice — each author inventing descriptive language from memory — 
 
 ### Pillar 5: Standalone Portability
 
-- The deliverable is **one self-contained 333.9 KB HTML file** with zero external requests — no CDN, no API, no fonts fetched at runtime. It is opened by double-click.
+- The deliverable is **one self-contained 336.4 KB HTML file** with zero external requests — no CDN, no API, no fonts fetched at runtime. It is opened by double-click.
 - The same file can be dropped onto any static web server (IIS, nginx, Apache, an internal share) with no server-side code, and needs no environment variables or configuration to run. This removes failure 4 and makes the capability deployable to offline and restricted workstations.
 
 ---
@@ -70,4 +72,4 @@ Current practice — each author inventing descriptive language from memory — 
 
 ### Current Maturity
 
-The capability as deployed today covers the full path from intent to finished prompt: find the vocabulary, assemble it with the author's own wording, and copy the result. Remaining roadmap items — editing the taxonomy from within the app, per-descriptor weighting and generator-specific presets, and optional AI-assisted prompt enhancement against a local or OpenAI-compatible endpoint — are specified and *(planned)*, not yet released. Stating this plainly keeps the brief honest about what a user receives now.
+The capability as deployed today covers the full path from intent to finished prompt: find the vocabulary, assemble it with the author's own wording, and copy the result. The JSON output is already the payload the *(planned)* AI enhancement step will send. Remaining roadmap items — editing the taxonomy from within the app, per-descriptor weighting and generator-specific syntax presets, and in-app AI-assisted prompt enhancement against a local or OpenAI-compatible endpoint — are specified and not yet released. Stating this plainly keeps the brief honest about what a user receives now.

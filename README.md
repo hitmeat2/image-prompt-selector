@@ -5,7 +5,7 @@
 > **Stack:** React 19 + TypeScript 7 + Vite 8 + Tailwind CSS 4 + `lucide-react`  
 > **Date:** December 2026  
 
-A single-purpose browser app that presents a curated visual-style taxonomy — **282 descriptors across 14 categories**, each with a one-sentence definition — and assembles the ones you pick, together with your own description, into an image-generation prompt you can copy in one click. It runs entirely in the browser, stores nothing on a server, and ships as one self-contained HTML file.
+A single-purpose browser app that presents a curated visual-style taxonomy — **282 descriptors across 14 categories**, each with a one-sentence definition — and assembles the ones you pick, together with your own description, into an image-generation prompt you can copy in one click — as a compact tag list, a detailed description carrying each term's definition, or JSON for a language model. It runs entirely in the browser, stores nothing on a server, and ships as one self-contained HTML file.
 
 ---
 
@@ -13,7 +13,7 @@ A single-purpose browser app that presents a curated visual-style taxonomy — *
 
 - [[IPS — Agents Guide]] *(Mirrors `AGENTS.md`)*
 - [[IPS — Architecture & Data Model]] — Data models, build-time term keying, `localStorage` persistence, component hierarchy, taxonomy generation and the single-file build
-- [[IPS — Debugging Index]] — Numbered component & feature inventory (`1.1`–`11.1`) for targeted issue reporting
+- [[IPS — Debugging Index]] — Numbered component & feature inventory (`1.1`–`11.5`) for targeted issue reporting
 - [[IPS — How To Run Locally]] — Local Vite dev server, production build, standalone HTML bundle, taxonomy regeneration and troubleshooting
 - [[IPS — How To Guide]] — Complete operator manual for category filtering, descriptor search, prompt assembly and copying
 - [[IPS — Executive Summary]] — Capability brief and operational value (`Informationals/`)
@@ -40,14 +40,15 @@ A single-purpose browser app that presents a curated visual-style taxonomy — *
 
 4. **Prompt Assembly & One-Click Copy (`src/components/PromptBuilder.tsx`, `src/utils/prompt.ts`, `src/utils/clipboard.ts`)**
    - A fixed bottom dock holds the user's own description, one removable chip per selected descriptor in pick order, and a live monospace preview of the finished prompt; clicking any term card toggles it in or out of the selection.
-   - **`Copy Prompt`** copies the assembled text through a `file://`-safe helper and confirms with **`Copied!`** (or **`Copy failed`**) for two seconds; **`Clear All`** empties the description and every chip behind a confirmation dialog.
+   - Three output formats behind a **`Compact`** / **`Detailed`** / **`JSON`** switch: comma-separated descriptors for Stable Diffusion and Midjourney; one sentence per descriptor carrying its category and full definition for Flux, DALL·E 3 and Midjourney v6+; and a compact `{ basePrompt, terms[] }` payload for a language model. A live word and token counter turns amber past the 77-token CLIP limit on the two generator formats.
+   - **`Copy Prompt`** copies whichever format is showing through a `file://`-safe helper and confirms with **`Copied!`** (or **`Copy failed`**) for two seconds; **`Clear All`** empties the description and every chip behind a confirmation dialog.
 
 5. **Persistent Browsing & Prompt State (`src/utils/storage.ts`, `src/App.tsx`)**
-   - Persists the selected category, search text, prompt description and chosen descriptor ids synchronously to `localStorage` (`image_prompt_selector_v1_state`) on every change and rehydrates inside `useState(loadPersistedState)` on mount, so a half-written prompt survives closing the browser with no flicker on return.
+   - Persists the selected category, search text, prompt description, chosen descriptor ids and output format synchronously to `localStorage` (`image_prompt_selector_v1_state`) on every change and rehydrates inside `useState(loadPersistedState)` on mount, so a half-written prompt survives closing the browser with no flicker on return.
    - Storage failures never crash the app: `safeSetItem` returns `false` and an amber `#fee685` banner reports that changes aren't being saved. Selections referencing terms that no longer exist are pruned on load.
 
 6. **Single-File Standalone Deliverable (`scripts/build-standalone.mjs`, `vite.config.ts`)**
-   - `npm run build` type-checks, builds, then inlines all CSS, module JS and the favicon into `image-prompt-selector-standalone.html` (333.9 KB) with zero external requests, failing the build if any asset is left as a separate file.
+   - `npm run build` type-checks, builds, then inlines all CSS, module JS and the favicon into `image-prompt-selector-standalone.html` (336.4 KB) with zero external requests, failing the build if any asset is left as a separate file.
    - Runs by double-click from `file://`, from `http://localhost:3000` in development, or from any static web server.
 
 ---

@@ -13,7 +13,7 @@
 *`App.tsx` owns all state and composes the three UI components (8, 9, 10); the items below are its own logic and the header it still renders directly.*
 
 - **1.1 Synchronous Hydration:** `const [hydrated] = useState(loadPersistedState)` reads `image_prompt_selector_v1_state` during the first render, so the saved category, search text, base prompt and selected descriptors are on screen immediately with no spinner and no flicker.
-- **1.2 Automatic Persistence Effect:** `useEffect` keyed on `[selectedCategoryId, query, basePrompt, selectedTermIds]` calls `savePersistedState({ schemaVersion: SCHEMA_VERSION, selectedCategoryId, query, basePrompt, selectedTermIds })` after every change.
+- **1.2 Automatic Persistence Effect:** `useEffect` keyed on `[selectedCategoryId, query, basePrompt, selectedTermIds, promptFormat]` calls `savePersistedState({ … })` with all five fields after every change.
 - **1.3 Storage-Blocked Banner:** When `savePersistedState()` returns `false`, `storageBlocked` flips to `true` and an amber `role="status"` strip (`AlertTriangle` icon, text `#fee685` on an `amber-500` `#fe9a00` tint) appears below the header reading "Changes aren't being saved in this browser. Private windows and blocked site storage clear your prompt, picks, filter and search when the tab closes."
 - **1.4 Category Filter State:** `selectedCategoryId` holds `'all'` or a `Category.id`. Set by the pill click handlers in `1.8`.
 - **1.5 Search Query State:** `query` holds the raw search text, updated on every `onChange` of the search input.
@@ -28,9 +28,10 @@
 - **1.14 Term Selection State:** `selectedTermIds: string[]` holds the picked `Term.id` values **in the order the user clicked them**, which is the order they appear in the prompt. `toggleTerm` adds an id or removes it if already present; `removeTerm` removes one; `clearAll` empties the list and the base prompt together.
 - **1.15 Stale Selection Pruning:** The `useState` initializer filters hydrated `selectedTermIds` against `SEED_TAXONOMY.terms`, so ids that disappeared after a `npm run parse-taxonomy` are dropped silently instead of rendering an empty chip.
 - **1.16 Base Prompt State:** `basePrompt` holds the user's own description, typed in the prompt dock textarea and persisted with everything else.
-- **1.17 Assembled Prompt Derivation:** `assembledPrompt` (`useMemo` on `[basePrompt, selectedTerms]`) calls `assemblePrompt()` (Component 11) to join the base text and the selected descriptors with `, `.
+- **1.17 Assembled Prompt Derivation:** `assembledPrompt` (`useMemo` on `[promptFormat, basePrompt, selectedTerms]`) calls `buildPrompt()` (`11.4`), which dispatches to the format the user selected.
 - **1.18 Selected-Term Resolution:** `selectedTerms` (`useMemo` on `[selectedTermIds]`) maps ids back to `Term` objects and drops any that cannot be resolved, so the chips and the prompt can never contain an unknown id.
-- **1.19 Dock Clearance Padding:** `<main>` carries `pb-64` (256px) so the fixed prompt dock (173px tall) cannot cover the last row of cards when the page is scrolled to the bottom.
+- **1.19 Dock Clearance Padding:** `<main>` carries `pb-64` (256px) so the fixed prompt dock cannot cover the last row of cards when the page is scrolled to the bottom.
+- **1.20 Prompt Format State:** `promptFormat` holds `'compact'`, `'detailed'` or `'json'`, is persisted with everything else, and is passed to `buildPrompt()` (`11.4`) to produce `assembledPrompt`.
 
 ---
 
@@ -46,7 +47,8 @@
 
 - **3.1 Taxonomy Types:** `Category`, `Term` and `SeedTaxonomy` describe the generated payload exactly.
 - **3.2 Persisted State Type:** `PersistedAppState` = `{ schemaVersion, selectedCategoryId, query }`, the shape written to `localStorage`.
-- **3.3 Prompt Types:** *(planned, declared but unused)* `GeneratorMode`, `SelectedTerm` and `PromptConfig` are the contract for the prompt builder.
+- **3.3 Prompt Types:** *(planned, declared but unused)* `GeneratorMode`, `SelectedTerm` and `PromptConfig` are the contract for per-term weighting, a negative prompt and generator presets.
+- **3.4 `PromptFormat`:** Union of `'compact' | 'detailed' | 'json'`, the output shape chosen in the dock.
 
 ---
 
@@ -59,7 +61,8 @@
 - **4.5 `savePersistedState`:** Serializes `PersistedAppState` and returns `safeSetItem`'s boolean, which drives `1.3`.
 - **4.6 `clearPersistedState`:** Removes only this app's key, leaving other apps on the same origin untouched. *(Not yet wired to any UI control; the **`Clear All`** button in `10.4` clears state in memory, which the persistence effect then writes.)*
 - **4.7 `SCHEMA_VERSION`:** Currently `1`. Bump it and add a migration when `PersistedAppState` changes incompatibly.
-- **4.8 Additive Schema Compatibility:** `basePrompt` and `selectedTermIds` were added without bumping the version, because `4.4` validates each field on its own: state written by the earlier build simply loads with the new fields at their defaults.
+- **4.8 Additive Schema Compatibility:** `basePrompt`, `selectedTermIds` and `promptFormat` were each added without bumping the version, because `4.4` validates every field on its own: state written by an earlier build simply loads with the new fields at their defaults.
+- **4.9 `promptFormat` Validation:** Accepted only if the stored string is a member of `PROMPT_FORMATS` (`compact`, `detailed`, `json`); anything else falls back to `'compact'`, so a hand-edited or stale value cannot put the dock into an unknown format.
 
 ---
 
@@ -89,7 +92,7 @@
 - **7.4 Leftover-File Guard:** Fails with `Not inlined (raise build.assetsInlineLimit or remove the reference): …` if any non-JS/CSS file remains in `dist/assets/`, if any `src=` / `href=` / CSS `url()` still points at a local file, or if the JS contains `new URL(…, import.meta.url)`.
 - **7.5 `$`-Safe & Script-Tag Escaping:** Every `String.prototype.replace` is given a function callback so `$&`, `$1` and `$'` in minified code are not re-interpreted, and `</script>` inside inlined code is rewritten to `<\/script>`.
 - **7.6 Variant Globals:** Inserts `<script>window.__APP_VARIANT__ = "desktop";</script>` at the top of `<head>`. `VARIANTS` holds only `desktop`; this app has no mobile build.
-- **7.7 Output & Size Log:** Writes `image-prompt-selector-standalone.html` to the project root and logs its size (currently 333.9 KB).
+- **7.7 Output & Size Log:** Writes `image-prompt-selector-standalone.html` to the project root and logs its size (currently 336.4 KB).
 
 ---
 
@@ -118,9 +121,16 @@
 - **10.4 `Clear All` Button:** Guarded by `window.confirm('Clear your prompt text and all selected descriptors?')`; on confirm it clears both the chips and the textarea. Disabled while there is nothing to clear. Cancelling leaves everything untouched.
 - **10.5 Live Preview:** A monospace, `select-all`, scrollable block showing the assembled prompt, or the placeholder `Your prompt will appear here.` when empty.
 - **10.6 Timer Cleanup:** The copy-state reset timer is stored in a ref and cleared on unmount so it cannot fire against an unmounted component.
+- **10.7 Format Switch:** A three-button `role="group"` labelled **`Compact`** / **`Detailed`** / **`JSON`**, the active one filled indigo `#615fff` and carrying `aria-pressed="true"`. Each button's `title` states what the format is for. Switching rewrites the preview immediately, and **`Copy Prompt`** always copies whichever format is showing.
+- **10.8 Word & Token Counter:** Reads `<words> words · ~<tokens> tokens`. For **`Compact`** and **`Detailed`** it turns amber `#fee685` and appends `· over the 77-token Stable Diffusion limit` once the estimate passes `CLIP_TOKEN_LIMIT`. **`JSON`** never warns, because it is not sent to an image generator; its tooltip says so.
+- **10.9 Emptiness Test:** `hasContent` is computed from the base prompt and the selection, **not** from the assembled string, because `JSON` renders a non-empty object even when nothing is selected. It gates the preview placeholder and both buttons.
 
 ---
 
 ## Component 11: `src/utils/prompt.ts` (Prompt Assembly)
 
-- **11.1 `assemblePrompt(basePrompt, descriptors)`:** Trims every part, drops the empty ones, and joins the rest with `, `. A prompt with no base text is therefore just the descriptors, and no stray leading or doubled separator is ever produced. Pure function, no browser dependency.
+- **11.1 `assemblePrompt(basePrompt, descriptors)`:** The **`Compact`** format. Trims every part, drops the empty ones, and joins the rest with `, `. A prompt with no base text is therefore just the descriptors, and no stray leading or doubled separator is ever produced.
+- **11.2 `assembleDetailedPrompt(basePrompt, terms)`:** The **`Detailed`** format. One sentence per descriptor as `<Category>: <Descriptor> — <definition>`, preceded by the base text. `endWithPeriod()` adds a full stop only where the text does not already end in `.`, `!` or `?` — one definition in the dataset (`Vacation-Themed Anthropomorphism`) has no trailing period, and this is what keeps the sentence flow intact.
+- **11.3 `assemblePromptJson(basePrompt, terms)`:** The **`JSON`** format. Two-space-indented `{ basePrompt, terms: [{ descriptor, category }] }`. Definitions are deliberately **excluded** to keep the payload small for a language model. Not intended for an image generator.
+- **11.4 `buildPrompt(format, basePrompt, terms)`:** Dispatches on `PromptFormat`, defaulting to compact for an unknown value.
+- **11.5 `countWords` / `estimateTokens` / `CLIP_TOKEN_LIMIT`:** Word count by whitespace split; token estimate at `ceil(words × 1.3)`, deliberately approximate because it exists to warn before CLIP truncation rather than to match one tokenizer. `CLIP_TOKEN_LIMIT` is `77`.

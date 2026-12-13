@@ -96,11 +96,25 @@ Watch the bottom strip as you go — it writes your prompt live.
 
 ### Step 3: Copy It
 
+First, a quick choice. Just above the preview are three little buttons: **`Compact`**, **`Detailed`** and **`JSON`**. They change *how* your prompt is written:
+
+| Button | What you get | Use it for |
+|---|---|---|
+| **`Compact`** | Your words plus the descriptors, separated by commas | **Stable Diffusion, Midjourney** — start here, it's the default |
+| **`Detailed`** | A full sentence for each descriptor, including its meaning | **Flux, DALL·E 3, Midjourney v6+** — richer, much longer |
+| **`JSON`** | A tidy structured list | Handing to **ChatGPT or Claude** and asking it to write the prompt for you |
+
+Then:
+
 1. When the preview looks right, click the indigo **`Copy Prompt`** button.
 2. It briefly says **`Copied!`** — that's your confirmation.
 3. **Paste it into your image generator** with `Ctrl + V`.
 
 That's the whole job.
+
+> 🔢 **About that amber number.** To the right of the buttons you'll see something like `22 words · ~29 tokens`. Stable Diffusion stops reading at about **77 tokens** and quietly ignores the rest, so if the number turns amber, your last few descriptors may not reach it. Either switch back to **`Compact`**, remove a few chips, or use a generator that reads longer prompts (Flux, DALL·E 3).
+
+> 🚫 **One rule:** don't paste the **`JSON`** version into an image generator. All those `{` and `"` marks become part of your prompt and you'll get nonsense. JSON is for talking to a chatbot, not a picture maker.
 
 > 🧹 **Starting a fresh idea?** Click **`Clear All`** to empty the text box and all your chips at once. It asks *"Clear your prompt text and all selected descriptors?"* first, so you can't wipe your work by accident — click Cancel if you change your mind.
 
@@ -112,7 +126,7 @@ That's the whole job.
 
 **Don't panic — nothing is lost.** 😊
 
-The app saves your work constantly: your typed description, every descriptor you picked, your category and your search text.
+The app saves your work constantly: your typed description, every descriptor you picked, your chosen format, your category and your search text.
 
 1. Open the app again the same way you did before.
 2. Your half-finished prompt is exactly where you left it, chips and all.
