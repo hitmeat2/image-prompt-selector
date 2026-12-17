@@ -1,5 +1,15 @@
 # Image Prompt Selector — Session Log
 
+## 2026-12-16 — README rebuilt on the framework's showcase Overview layout
+
+- **Changed:** `README.md` restructured into the framework's 11-section Overview layout (🌟 Overview → 🚀 Key Features → 📚 Documentation → 🏗️ Architecture & Tech Stack → 🔒 Data, Privacy & Persistence → 📁 Project Directory Structure → 💻 Getting Started Locally → 🛠️ Build & Scripts → 📦 Standalone Single-File Edition → 🧭 Not Yet Built *(planned)* → 📄 License & Source). No code changed, so no Debugging Index items moved.
+  - Added: a badge row; a Documentation table covering all 11 docs with wiki links and the `1.1`–`12.4` bug-reporting range; an ASCII architecture diagram; the storage/privacy section; a commented directory tree; prerequisites and clone/install/dev steps; and the full npm script table, including the app's own `lint` and `parse-taxonomy`.
+  - Preserved verbatim: all six fact-checked capability descriptions and the **Not Yet Built *(planned)*** list.
+- **Docs updated:** `README.md`; Obsidian mirror `IPS — Overview.md` (previous version kept at `archive/IPS (pre-2026-12-16) — Overview.md`); `session-log.md`.
+- **Verified by script:** diagram lines all 72 chars; every quoted UI label (`Copy Prompt`, `Clear All`, `Copied!`, `Copy failed`, `Compact` / `Detailed` / `JSON`, `Showing`) found in `src/`; storage key matches `src/utils/storage.ts`; artifact 334.6 KB matches the file on disk; Debugging Index range ends at `12.4`; all 7 npm scripts documented and none invented; every directory-tree entry exists on disk; the `source(none)` and `eol=lf` claims confirmed in `src/index.css` and `.gitattributes`; mirror byte-identical to the repo file.
+- **Handoff to file-merger:** Ready to commit. Take the file list from `git status --porcelain`, never from a written list. Suggested message: `docs: rebuild the Overview on the framework showcase layout`. **No `src/` change, so no rebuild is needed** — the committed `image-prompt-selector-standalone.html` is still current at 334.6 KB.
+- **Follow-ups:** None for this app.
+
 ## 2026-12-13 — Pre-handover cleanup: reproducible build, corrected authorship
 
 Preparing the repository to be handed to a dedicated Git/GitHub agent.
